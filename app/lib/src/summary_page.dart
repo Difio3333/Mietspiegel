@@ -14,11 +14,6 @@ class SummaryPage extends StatelessWidget {
   final Answers answers;
   final List<StepDef> steps;
 
-  /// Steps that are not Zu-/Abschläge and get their own section.
-  static const _ownSection = {'abweichungen', 'betriebskosten'};
-
-  int _monthly(int perM2Cents) => divRoundHalfUp(perM2Cents * result.areaHundredths, 100);
-
   @override
   Widget build(BuildContext context) {
     final r = result;
@@ -35,7 +30,7 @@ class SummaryPage extends StatelessWidget {
                 Text(answers.data.title, style: Theme.of(context).textTheme.titleLarge),
                 _header(context, 'Benutzereingaben'),
                 for (final s in steps)
-                  if (!_ownSection.contains(s.id))
+                  if (!ownSectionSteps.contains(s.id))
                     _entry(context, s.id, s.title, s.answer(answers)),
                 const Divider(),
                 _sum('sum-surcharges', 'Summe Zuschläge', r.surchargesCents),
@@ -81,7 +76,7 @@ class SummaryPage extends StatelessWidget {
 
   Widget _amounts(AnswerLine line, {TextStyle? style}) {
     final perM2 = line.perM2Cents;
-    final monthly = line.monthlyCents ?? (perM2 == null ? null : _monthly(perM2));
+    final monthly = line.monthly(result.areaHundredths);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: _columns(

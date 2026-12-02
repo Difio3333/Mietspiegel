@@ -7,11 +7,13 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
+  file_picker: ^13.4.1
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
   mietspiegel_engine:
     path: ../packages/mietspiegel_engine
+  pdf: ^3.13.1
   url_launcher: ^6.3.0
 
 dev_dependencies:
@@ -24,5 +26,7 @@ flutter:
   assets:
     # Copied from ../data by tool/sync_assets.dart; a test checks they match.
     - assets/data/
+    # Roboto (Apache License 2.0), embedded in the PDFs.
+    - assets/fonts/
     # Reference images: add files in subfolders and list them in the manifest.
     - assets/reference/

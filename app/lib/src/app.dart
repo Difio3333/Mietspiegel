@@ -4,6 +4,7 @@ import 'package:mietspiegel_engine/mietspiegel_engine.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'answers.dart';
+import 'pdf_files.dart';
 import 'questionnaire_page.dart';
 import 'steps.dart';
 import 'texts.dart';
@@ -73,25 +74,46 @@ class _LoadedState extends State<_Loaded> {
     super.dispose();
   }
 
+  void _openQuestionnaire({bool startAtResult = false}) =>
+      Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => ReferenceImagesScope(
+          images: widget.app.images,
+          child: QuestionnairePage(
+              answers: answers, steps: steps, startAtResult: startAtResult),
+        ),
+      ));
+
+  Future<void> _openPdf() async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final opened = await openPdf(answers);
+      if (opened && mounted) _openQuestionnaire(startAtResult: true);
+    } on FormatException {
+      messenger.showSnackBar(const SnackBar(
+          content: Text('Diese Datei wurde nicht mit dieser Version von Mietcheck erstellt '
+              'oder ist beschädigt.')));
+    } catch (_) {
+      messenger.showSnackBar(
+          const SnackBar(content: Text('Die Datei konnte nicht geöffnet werden.')));
+    }
+  }
+
   @override
   Widget build(BuildContext context) => ReferenceImagesScope(
         images: widget.app.images,
         child: _StartPage(
           title: widget.app.data.title,
-          onStart: () => Navigator.of(context).push(MaterialPageRoute<void>(
-            builder: (_) => ReferenceImagesScope(
-              images: widget.app.images,
-              child: QuestionnairePage(answers: answers, steps: steps),
-            ),
-          )),
+          onStart: _openQuestionnaire,
+          onOpenPdf: _openPdf,
         ),
       );
 }
 
 class _StartPage extends StatelessWidget {
-  const _StartPage({required this.title, required this.onStart});
+  const _StartPage({required this.title, required this.onStart, required this.onOpenPdf});
   final String title;
   final VoidCallback onStart;
+  final VoidCallback onOpenPdf;
 
   @override
   Widget build(BuildContext context) {
@@ -120,6 +142,13 @@ class _StartPage extends StatelessWidget {
                 icon: const Icon(Icons.play_arrow),
                 label: const Text('Berechnung starten'),
                 onPressed: onStart,
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                key: const ValueKey('open-pdf'),
+                icon: const Icon(Icons.file_open_outlined),
+                label: const Text('Gespeichertes PDF öffnen'),
+                onPressed: onOpenPdf,
               ),
               const SizedBox(height: 32),
               Text(disclaimer, style: text.bodySmall),

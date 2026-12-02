@@ -17,7 +17,14 @@ class AnswerLine {
 
   /// Only for amounts fixed per flat; otherwise derived from the area.
   final int? monthlyCents;
+
+  int? monthly(int areaHundredths) =>
+      monthlyCents ??
+      (perM2Cents == null ? null : divRoundHalfUp(perM2Cents! * areaHundredths, 100));
 }
+
+/// Steps that are not Zu-/Abschläge and get their own summary section.
+const ownSectionSteps = {'abweichungen', 'betriebskosten'};
 
 /// One screen of the questionnaire.
 class StepDef {

@@ -15,8 +15,9 @@ The Phase 1 calculation and questionnaire work. The "30 test flats to the cent" 
 | Calculation engine | Done: 59 tests pass, analyzer clean | `packages/mietspiegel_engine/` |
 | Golden flats | 32 recorded from the official calculator, plus 2 blocked cases | `docs/golden_results_2025.json` |
 | Questionnaire, result and summary page | 18 steps, German: 7 tests pass, analyzer clean | `app/` |
+| PDF save, reopen, edit | Done: 4 tests pass. Save/open dialogs not tried on a real device | `app/lib/src/pdf_document.dart` |
 | Reference images | Slots ready (43), all empty. Display not tested with real images | `app/assets/reference/manifest.json` |
-| Android | Release APKs built (before the summary page, need a rebuild), signed with the debug key | `app/build/app/outputs/flutter-apk/` |
+| Android | Release APKs built 2026-12-02 (with the summary page and PDFs), signed with the debug key | `app/build/app/outputs/flutter-apk/` |
 | iOS | Project folder exists, never built | `app/ios/` |
 
 Tests and analyzers were last run on 2026-12-02. The app tests put 3 golden flats through the UI; the engine tests cover all 32. A manual walkthrough was also done in Chrome.
@@ -26,7 +27,7 @@ Tests and analyzers were last run on 2026-12-02. The app tests put 3 golden flat
 ### Before publishing
 
 - [ ] **Ask the city for permission** to reuse the tables and texts, and for access to the Wohnlage data or address search. Sent by email on 2026-12-02, waiting for a reply. Text and recipients are in `docs/email-stadt-muenchen.md`. The brochure reserves all rights.
-- [ ] **Test on a real Android phone:** install, complete a questionnaire, open the links, check large font sizes.
+- [ ] **Test on a real Android phone:** install, complete a questionnaire, save and reopen a PDF, open the links, check large font sizes.
 - [ ] **Review the German texts** in `app/lib/src/texts.dart` against the brochure. They are paraphrases.
 - [ ] **Check the app id** `de.mietcheck.mietcheck` (a placeholder) and the displayed name (`mietcheck`). The id can't be changed after a store release.
 - [ ] **Create a release signing key** and replace the debug one in `app/android/app/build.gradle*`. Back it up.
@@ -83,6 +84,9 @@ flutter test
 flutter run
 dart run tool/sync_assets.dart              # after editing data/mietspiegel_2025.json
 flutter build apk --release --split-per-abi
+
+# in the project folder (PowerShell): sync data and build the APKs; add -Install for a USB phone
+.\build_apk.ps1
 ```
 
 More detail: `packages/mietspiegel_engine/README.md`, `app/README.md`.

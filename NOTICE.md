@@ -20,6 +20,6 @@ The license grants no rights in the following. All rights in them, so far as the
 - results recorded from the official calculator (in `docs/` and the test files)
 - the Wohnlagenkarte
 
-Anyone who wants to reuse this content must obtain permission from the Landeshauptstadt München. Third-party packages keep their own licenses.
+Anyone who wants to reuse this content must obtain permission from the Landeshauptstadt München. Third-party packages keep their own licenses, as does the Roboto font (Apache License 2.0, `app/assets/fonts/LICENSE.txt`).
 
 This project is not affiliated with or endorsed by the Landeshauptstadt München.

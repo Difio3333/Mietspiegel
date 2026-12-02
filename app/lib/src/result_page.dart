@@ -3,6 +3,7 @@ import 'package:mietspiegel_engine/mietspiegel_engine.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'answers.dart';
+import 'pdf_files.dart';
 import 'steps.dart';
 import 'summary_page.dart';
 import 'texts.dart';
@@ -175,6 +176,13 @@ class _Result extends StatelessWidget {
             builder: (_) => SummaryPage(result: r, answers: answers, steps: steps),
           )),
         ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          key: const ValueKey('save-pdf'),
+          icon: const Icon(Icons.picture_as_pdf),
+          label: const Text('Als PDF speichern'),
+          onPressed: () => _savePdf(context),
+        ),
         const SizedBox(height: 24),
         Card(
           elevation: 0,
@@ -209,6 +217,19 @@ class _Result extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  Future<void> _savePdf(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    String? message;
+    try {
+      if (await savePdf(result: result, answers: answers, steps: steps)) {
+        message = 'PDF gespeichert.';
+      }
+    } catch (_) {
+      message = 'Das PDF konnte nicht gespeichert werden.';
+    }
+    if (message != null) messenger.showSnackBar(SnackBar(content: Text(message)));
   }
 
   String _signed(BreakdownLine l) {

@@ -6,17 +6,29 @@ import 'steps.dart';
 import 'widgets/reference_gallery.dart';
 
 class QuestionnairePage extends StatefulWidget {
-  const QuestionnairePage({super.key, required this.answers, required this.steps});
+  const QuestionnairePage(
+      {super.key, required this.answers, required this.steps, this.startAtResult = false});
 
   final Answers answers;
   final List<StepDef> steps;
+
+  /// Open the result right away, for answers loaded from a PDF.
+  final bool startAtResult;
 
   @override
   State<QuestionnairePage> createState() => _QuestionnairePageState();
 }
 
 class _QuestionnairePageState extends State<QuestionnairePage> {
-  int index = 0;
+  late int index = widget.startAtResult ? widget.steps.length - 1 : 0;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.startAtResult) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => next());
+    }
+  }
 
   Answers get a => widget.answers;
   List<StepDef> get steps => widget.steps;

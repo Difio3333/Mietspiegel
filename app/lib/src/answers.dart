@@ -85,6 +85,111 @@ class Answers extends ChangeNotifier {
     notifyListeners();
   }
 
+  static const _jsonVersion = 1;
+
+  Map<String, Object?> toJson() => {
+        'version': _jsonVersion,
+        'edition': data.id,
+        'area': areaText,
+        'period': periodId,
+        'single': single,
+        'yesNo': yesNo,
+        'multi': {for (final e in multi.entries) e.key: e.value.toList()},
+        'multiNone': multiNone.toList(),
+        'netRent': netRent,
+        'costs': includedCosts.toList(),
+        'deviations': deviationText,
+      };
+
+  /// Replaces all answers with those from [toJson]. Throws a [FormatException]
+  /// and changes nothing if [json] doesn't fit this Mietspiegel edition.
+  void loadJson(Object? json) {
+    if (json is! Map<String, Object?>) throw const FormatException('Not an answer object');
+    if (json['version'] != _jsonVersion) throw const FormatException('Unknown version');
+    if (json['edition'] != data.id) throw const FormatException('Other Mietspiegel edition');
+
+    T read<T>(Map<String, Object?> map, String key) {
+      final v = map[key];
+      if (v is! T) throw FormatException('Bad value for "$key"');
+      return v;
+    }
+
+    Set<String> ids(Object? list, bool Function(String id) known) {
+      if (list is! List<Object?>) throw const FormatException('Expected a list');
+      return {
+        for (final id in list)
+          if (id is String && known(id)) id else throw FormatException('Unknown id "$id"'),
+      };
+    }
+
+    bool inGroup(String id, String group) => data.option(id)?.groupId == group;
+    bool multiKnown(String key, String id) => switch (key) {
+          'sanitaer' => inGroup(id, 'sanitaer'),
+          'elektro' => inGroup(id, 'kueche') && id != 'offene_kueche',
+          _ => false,
+        };
+
+    final newArea = read<String>(json, 'area');
+    final newPeriod = read<int?>(json, 'period');
+    if (newPeriod != null && (newPeriod < 0 || newPeriod >= data.periods.length)) {
+      throw const FormatException('Unknown construction period');
+    }
+    final newSingle = <String, String?>{};
+    for (final MapEntry(:key, :value) in read<Map<String, Object?>>(json, 'single').entries) {
+      final ok = value == null ||
+          value is String &&
+              (inGroup(value, key) || key == 'gebaeudetyp' && value == noBuildingType);
+      if (!ok) throw FormatException('Unknown id "$value"');
+      newSingle[key] = value as String?;
+    }
+    final newYesNo = <String, bool?>{};
+    final yesNoJson = read<Map<String, Object?>>(json, 'yesNo');
+    for (final key in yesNoJson.keys) {
+      if (data.option(key) == null && key != 'kuechengrundausstattung') {
+        throw FormatException('Unknown id "$key"');
+      }
+      newYesNo[key] = read<bool?>(yesNoJson, key);
+    }
+    final newMulti = {
+      for (final MapEntry(:key, :value) in read<Map<String, Object?>>(json, 'multi').entries)
+        key: ids(value, (id) => multiKnown(key, id)),
+    };
+    final newMultiNone =
+        ids(json['multiNone'], (id) => id == 'sanitaer' || id == 'elektro');
+    final newNetRent = read<bool?>(json, 'netRent');
+    final newCosts = ids(json['costs'], (id) => data.operatingCosts.any((c) => c.id == id));
+    final newDeviations = <String, String>{};
+    final deviationsJson = read<Map<String, Object?>>(json, 'deviations');
+    for (final key in deviationsJson.keys) {
+      if (!data.deviations.any((d) => d.id == key)) throw FormatException('Unknown id "$key"');
+      newDeviations[key] = read<String>(deviationsJson, key);
+    }
+
+    update(() {
+      areaText = newArea;
+      periodId = newPeriod;
+      single
+        ..clear()
+        ..addAll(newSingle);
+      yesNo
+        ..clear()
+        ..addAll(newYesNo);
+      multi
+        ..clear()
+        ..addAll(newMulti);
+      multiNone
+        ..clear()
+        ..addAll(newMultiNone);
+      netRent = newNetRent;
+      includedCosts
+        ..clear()
+        ..addAll(newCosts);
+      deviationText
+        ..clear()
+        ..addAll(newDeviations);
+    });
+  }
+
   /// Parsed deviations in cents; unparsable entries are reported separately
   /// by [invalidDeviationIds].
   Map<String, int> get deviationsCents => {
