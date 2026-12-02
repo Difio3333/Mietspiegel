@@ -1,0 +1,1786 @@
+{
+  "id": "muenchen-2025",
+  "title": "Mietspiegel für München 2025",
+  "source": {
+    "brochure": "https://2025.mietspiegel-muenchen.de/broschueren/Mietspiegel_2025_Broschuere.pdf",
+    "brochure_stand": "01/2024",
+    "calculator": "https://2025.mietspiegel-muenchen.de/berechnung.html",
+    "transcribed": "2026-12-01",
+    "note": "Transcribed from the brochure for development. Reuse rights not yet cleared (see docs/phase0-findings.md)."
+  },
+  "unit": "EUR per m2 per month",
+  "scope": {
+    "area_min_m2": 20,
+    "area_max_m2": 160
+  },
+  "operating_costs": {
+    "items": [
+      {
+        "id": "wasser_abwasser",
+        "label_de": "Wasser/Abwasser",
+        "per_m2": 0.34
+      },
+      {
+        "id": "strassenreinigung",
+        "label_de": "Straßenreinigung",
+        "per_m2": 0.07
+      },
+      {
+        "id": "muellabfuhr",
+        "label_de": "Müllabfuhr",
+        "per_m2": 0.21
+      },
+      {
+        "id": "grundsteuer",
+        "label_de": "Grundsteuer",
+        "per_m2": 0.25
+      },
+      {
+        "id": "versicherung",
+        "label_de": "Sach- und Haftpflichtversicherung",
+        "per_m2": 0.28
+      },
+      {
+        "id": "kaminkehrer",
+        "label_de": "Kaminkehrer*in (soweit nicht bei Heizkosten)",
+        "per_m2": 0.09
+      },
+      {
+        "id": "hausbeleuchtung",
+        "label_de": "Hausbeleuchtung",
+        "per_m2": 0.1
+      },
+      {
+        "id": "aufzug",
+        "label_de": "Aufzug",
+        "per_m2": 0.2
+      },
+      {
+        "id": "waschmaschine",
+        "label_de": "Waschmaschine",
+        "per_m2": 0.04
+      },
+      {
+        "id": "hausmeister",
+        "label_de": "Hausmeister*in",
+        "per_m2": 0.48
+      },
+      {
+        "id": "gartenpflege",
+        "label_de": "Gartenpflege (soweit nicht bei Hausmeister*in)",
+        "per_m2": 0.09
+      },
+      {
+        "id": "hausreinigung",
+        "label_de": "Hausreinigung (soweit nicht bei Hausmeister*in)",
+        "per_m2": 0.22
+      },
+      {
+        "id": "schneebeseitigung",
+        "label_de": "Schneebeseitigung (soweit nicht bei Hausmeister*in)",
+        "per_m2": 0.05
+      },
+      {
+        "id": "etagenheizung_wartung",
+        "label_de": "Reinigung/Wartung von Etagenheizung, Warmwasser-Geräten",
+        "per_m2": 0.22
+      },
+      {
+        "id": "heizung_warmwasser",
+        "label_de": "Heizung/Warmwasser",
+        "per_m2": 1.6
+      },
+      {
+        "id": "gemeinschaftsantenne",
+        "label_de": "Gemeinschaftsantenne",
+        "per_flat": 7.33
+      },
+      {
+        "id": "satellitenschuessel",
+        "label_de": "Satellitenschüssel",
+        "per_flat": 8.48
+      },
+      {
+        "id": "kabelfernsehen",
+        "label_de": "Kabelfernsehen",
+        "per_flat": 8.17
+      }
+    ],
+    "note_de": "Seit 1. Juli 2024 ist die Umlage von Kabelfernsehen/Gemeinschaftsantenne nicht mehr zulässig."
+  },
+  "base_price": {
+    "lookup": "Round area UP to the next whole m2 (e.g. 80.3 -> 81-82 row), then pick the row containing it.",
+    "construction_periods": [
+      {
+        "id": 0,
+        "label": "bis 1918",
+        "to": 1918
+      },
+      {
+        "id": 1,
+        "label": "1919-1929",
+        "from": 1919,
+        "to": 1929
+      },
+      {
+        "id": 2,
+        "label": "1930-1948",
+        "from": 1930,
+        "to": 1948
+      },
+      {
+        "id": 3,
+        "label": "1949-1966",
+        "from": 1949,
+        "to": 1966
+      },
+      {
+        "id": 4,
+        "label": "1967-1977",
+        "from": 1967,
+        "to": 1977
+      },
+      {
+        "id": 5,
+        "label": "1978-1988",
+        "from": 1978,
+        "to": 1988
+      },
+      {
+        "id": 6,
+        "label": "1989-1998",
+        "from": 1989,
+        "to": 1998
+      },
+      {
+        "id": 7,
+        "label": "1999-2008",
+        "from": 1999,
+        "to": 2008
+      },
+      {
+        "id": 8,
+        "label": "2009-2018",
+        "from": 2009,
+        "to": 2018
+      },
+      {
+        "id": 9,
+        "label": "2019-2021",
+        "from": 2019,
+        "to": 2021
+      },
+      {
+        "id": 10,
+        "label": "2022-2023",
+        "from": 2022,
+        "to": 2023
+      }
+    ],
+    "rows": [
+      {
+        "from": 20,
+        "to": 22,
+        "prices": [
+          19.36,
+          19.15,
+          18.95,
+          19.29,
+          19.46,
+          19.37,
+          19.28,
+          19.97,
+          21.5,
+          22.95,
+          23.61
+        ]
+      },
+      {
+        "from": 23,
+        "to": 24,
+        "prices": [
+          18.57,
+          18.36,
+          18.16,
+          18.51,
+          18.68,
+          18.59,
+          18.5,
+          19.18,
+          20.71,
+          22.17,
+          22.82
+        ]
+      },
+      {
+        "from": 25,
+        "to": 26,
+        "prices": [
+          17.85,
+          17.64,
+          17.44,
+          17.78,
+          17.95,
+          17.86,
+          17.77,
+          18.46,
+          19.99,
+          21.44,
+          22.1
+        ]
+      },
+      {
+        "from": 27,
+        "to": 28,
+        "prices": [
+          17.18,
+          16.97,
+          16.77,
+          17.11,
+          17.28,
+          17.19,
+          17.1,
+          17.79,
+          19.32,
+          20.77,
+          21.43
+        ]
+      },
+      {
+        "from": 29,
+        "to": 30,
+        "prices": [
+          16.57,
+          16.36,
+          16.15,
+          16.5,
+          16.67,
+          16.58,
+          16.49,
+          17.17,
+          18.71,
+          20.16,
+          20.81
+        ]
+      },
+      {
+        "from": 31,
+        "to": 32,
+        "prices": [
+          16.0,
+          15.79,
+          15.59,
+          15.94,
+          16.11,
+          16.02,
+          15.93,
+          16.61,
+          18.14,
+          19.6,
+          20.25
+        ]
+      },
+      {
+        "from": 33,
+        "to": 34,
+        "prices": [
+          15.49,
+          15.28,
+          15.08,
+          15.42,
+          15.59,
+          15.5,
+          15.41,
+          16.1,
+          17.63,
+          19.08,
+          19.74
+        ]
+      },
+      {
+        "from": 35,
+        "to": 36,
+        "prices": [
+          15.02,
+          14.81,
+          14.61,
+          14.96,
+          15.13,
+          15.04,
+          14.95,
+          15.63,
+          17.16,
+          18.62,
+          19.27
+        ]
+      },
+      {
+        "from": 37,
+        "to": 38,
+        "prices": [
+          14.6,
+          14.39,
+          14.19,
+          14.53,
+          14.7,
+          14.61,
+          14.52,
+          15.2,
+          16.74,
+          18.19,
+          18.85
+        ]
+      },
+      {
+        "from": 39,
+        "to": 40,
+        "prices": [
+          14.21,
+          14.0,
+          13.8,
+          14.15,
+          14.32,
+          14.23,
+          14.14,
+          14.82,
+          16.35,
+          17.81,
+          18.46
+        ]
+      },
+      {
+        "from": 41,
+        "to": 42,
+        "prices": [
+          13.87,
+          13.66,
+          13.46,
+          13.8,
+          13.97,
+          13.88,
+          13.79,
+          14.47,
+          16.01,
+          17.46,
+          18.12
+        ]
+      },
+      {
+        "from": 43,
+        "to": 44,
+        "prices": [
+          13.56,
+          13.35,
+          13.15,
+          13.49,
+          13.66,
+          13.57,
+          13.48,
+          14.16,
+          15.7,
+          17.15,
+          17.81
+        ]
+      },
+      {
+        "from": 45,
+        "to": 46,
+        "prices": [
+          13.28,
+          13.07,
+          12.87,
+          13.21,
+          13.38,
+          13.3,
+          13.21,
+          13.89,
+          15.42,
+          16.87,
+          17.53
+        ]
+      },
+      {
+        "from": 47,
+        "to": 48,
+        "prices": [
+          13.03,
+          12.82,
+          12.62,
+          12.97,
+          13.14,
+          13.05,
+          12.96,
+          13.64,
+          15.17,
+          16.63,
+          17.28
+        ]
+      },
+      {
+        "from": 49,
+        "to": 50,
+        "prices": [
+          12.81,
+          12.6,
+          12.4,
+          12.75,
+          12.92,
+          12.83,
+          12.74,
+          13.42,
+          14.95,
+          16.41,
+          17.06
+        ]
+      },
+      {
+        "from": 51,
+        "to": 52,
+        "prices": [
+          12.62,
+          12.41,
+          12.21,
+          12.55,
+          12.72,
+          12.63,
+          12.54,
+          13.22,
+          14.76,
+          16.21,
+          16.87
+        ]
+      },
+      {
+        "from": 53,
+        "to": 54,
+        "prices": [
+          12.44,
+          12.23,
+          12.03,
+          12.38,
+          12.55,
+          12.46,
+          12.37,
+          13.05,
+          14.58,
+          16.04,
+          16.69
+        ]
+      },
+      {
+        "from": 55,
+        "to": 56,
+        "prices": [
+          12.29,
+          12.08,
+          11.88,
+          12.22,
+          12.39,
+          12.3,
+          12.21,
+          12.9,
+          14.43,
+          15.88,
+          16.54
+        ]
+      },
+      {
+        "from": 57,
+        "to": 58,
+        "prices": [
+          12.15,
+          11.94,
+          11.74,
+          12.09,
+          12.25,
+          12.17,
+          12.08,
+          12.76,
+          14.29,
+          15.74,
+          16.4
+        ]
+      },
+      {
+        "from": 59,
+        "to": 60,
+        "prices": [
+          12.03,
+          11.82,
+          11.62,
+          11.96,
+          12.13,
+          12.04,
+          11.95,
+          12.63,
+          14.17,
+          15.62,
+          16.28
+        ]
+      },
+      {
+        "from": 61,
+        "to": 62,
+        "prices": [
+          11.91,
+          11.7,
+          11.5,
+          11.85,
+          12.02,
+          11.93,
+          11.84,
+          12.52,
+          14.05,
+          15.51,
+          16.16
+        ]
+      },
+      {
+        "from": 63,
+        "to": 64,
+        "prices": [
+          11.81,
+          11.6,
+          11.4,
+          11.74,
+          11.91,
+          11.82,
+          11.73,
+          12.42,
+          13.95,
+          15.4,
+          16.06
+        ]
+      },
+      {
+        "from": 65,
+        "to": 66,
+        "prices": [
+          11.71,
+          11.5,
+          11.3,
+          11.64,
+          11.81,
+          11.72,
+          11.63,
+          12.32,
+          13.85,
+          15.3,
+          15.96
+        ]
+      },
+      {
+        "from": 67,
+        "to": 68,
+        "prices": [
+          11.61,
+          11.41,
+          11.2,
+          11.55,
+          11.72,
+          11.63,
+          11.54,
+          12.22,
+          13.75,
+          15.21,
+          15.86
+        ]
+      },
+      {
+        "from": 69,
+        "to": 70,
+        "prices": [
+          11.52,
+          11.31,
+          11.11,
+          11.45,
+          11.62,
+          11.53,
+          11.44,
+          12.13,
+          13.66,
+          15.11,
+          15.77
+        ]
+      },
+      {
+        "from": 71,
+        "to": 72,
+        "prices": [
+          11.43,
+          11.22,
+          11.01,
+          11.36,
+          11.53,
+          11.44,
+          11.35,
+          12.03,
+          13.57,
+          15.02,
+          15.67
+        ]
+      },
+      {
+        "from": 73,
+        "to": 74,
+        "prices": [
+          11.33,
+          11.13,
+          10.92,
+          11.27,
+          11.44,
+          11.35,
+          11.26,
+          11.94,
+          13.47,
+          14.93,
+          15.58
+        ]
+      },
+      {
+        "from": 75,
+        "to": 76,
+        "prices": [
+          11.24,
+          11.03,
+          10.83,
+          11.18,
+          11.35,
+          11.26,
+          11.17,
+          11.85,
+          13.38,
+          14.84,
+          15.49
+        ]
+      },
+      {
+        "from": 77,
+        "to": 78,
+        "prices": [
+          11.16,
+          10.95,
+          10.74,
+          11.09,
+          11.26,
+          11.17,
+          11.08,
+          11.76,
+          13.3,
+          14.75,
+          15.4
+        ]
+      },
+      {
+        "from": 79,
+        "to": 80,
+        "prices": [
+          11.07,
+          10.86,
+          10.66,
+          11.0,
+          11.17,
+          11.08,
+          10.99,
+          11.68,
+          13.21,
+          14.66,
+          15.32
+        ]
+      },
+      {
+        "from": 81,
+        "to": 82,
+        "prices": [
+          10.99,
+          10.78,
+          10.58,
+          10.92,
+          11.09,
+          11.0,
+          10.91,
+          11.59,
+          13.13,
+          14.58,
+          15.24
+        ]
+      },
+      {
+        "from": 83,
+        "to": 84,
+        "prices": [
+          10.91,
+          10.7,
+          10.49,
+          10.84,
+          11.01,
+          10.92,
+          10.83,
+          11.51,
+          13.05,
+          14.5,
+          15.15
+        ]
+      },
+      {
+        "from": 85,
+        "to": 86,
+        "prices": [
+          10.83,
+          10.62,
+          10.42,
+          10.76,
+          10.93,
+          10.84,
+          10.75,
+          11.43,
+          12.97,
+          14.42,
+          15.08
+        ]
+      },
+      {
+        "from": 87,
+        "to": 88,
+        "prices": [
+          10.75,
+          10.54,
+          10.34,
+          10.69,
+          10.86,
+          10.77,
+          10.68,
+          11.36,
+          12.89,
+          14.35,
+          15.0
+        ]
+      },
+      {
+        "from": 89,
+        "to": 90,
+        "prices": [
+          10.68,
+          10.47,
+          10.27,
+          10.62,
+          10.79,
+          10.7,
+          10.61,
+          11.29,
+          12.82,
+          14.28,
+          14.93
+        ]
+      },
+      {
+        "from": 91,
+        "to": 92,
+        "prices": [
+          10.62,
+          10.41,
+          10.2,
+          10.55,
+          10.72,
+          10.63,
+          10.54,
+          11.22,
+          12.76,
+          14.21,
+          14.86
+        ]
+      },
+      {
+        "from": 93,
+        "to": 94,
+        "prices": [
+          10.55,
+          10.34,
+          10.14,
+          10.49,
+          10.66,
+          10.57,
+          10.48,
+          11.16,
+          12.69,
+          14.15,
+          14.8
+        ]
+      },
+      {
+        "from": 95,
+        "to": 96,
+        "prices": [
+          10.49,
+          10.28,
+          10.08,
+          10.43,
+          10.6,
+          10.51,
+          10.42,
+          11.1,
+          12.63,
+          14.09,
+          14.74
+        ]
+      },
+      {
+        "from": 97,
+        "to": 98,
+        "prices": [
+          10.44,
+          10.23,
+          10.03,
+          10.37,
+          10.54,
+          10.45,
+          10.36,
+          11.05,
+          12.58,
+          14.03,
+          14.69
+        ]
+      },
+      {
+        "from": 99,
+        "to": 100,
+        "prices": [
+          10.39,
+          10.18,
+          9.98,
+          10.32,
+          10.49,
+          10.4,
+          10.31,
+          11.0,
+          12.53,
+          13.98,
+          14.64
+        ]
+      },
+      {
+        "from": 101,
+        "to": 102,
+        "prices": [
+          10.35,
+          10.14,
+          9.93,
+          10.28,
+          10.45,
+          10.36,
+          10.27,
+          10.95,
+          12.49,
+          13.94,
+          14.59
+        ]
+      },
+      {
+        "from": 103,
+        "to": 104,
+        "prices": [
+          10.31,
+          10.1,
+          9.9,
+          10.24,
+          10.41,
+          10.32,
+          10.23,
+          10.91,
+          12.45,
+          13.9,
+          14.56
+        ]
+      },
+      {
+        "from": 105,
+        "to": 106,
+        "prices": [
+          10.27,
+          10.06,
+          9.86,
+          10.21,
+          10.38,
+          10.29,
+          10.2,
+          10.88,
+          12.41,
+          13.87,
+          14.52
+        ]
+      },
+      {
+        "from": 107,
+        "to": 108,
+        "prices": [
+          10.25,
+          10.04,
+          9.83,
+          10.18,
+          10.35,
+          10.26,
+          10.17,
+          10.85,
+          12.39,
+          13.84,
+          14.49
+        ]
+      },
+      {
+        "from": 109,
+        "to": 110,
+        "prices": [
+          10.23,
+          10.02,
+          9.81,
+          10.16,
+          10.33,
+          10.24,
+          10.15,
+          10.83,
+          12.37,
+          13.82,
+          14.47
+        ]
+      },
+      {
+        "from": 111,
+        "to": 112,
+        "prices": [
+          10.21,
+          10.0,
+          9.8,
+          10.14,
+          10.31,
+          10.22,
+          10.13,
+          10.82,
+          12.35,
+          13.8,
+          14.46
+        ]
+      },
+      {
+        "from": 113,
+        "to": 114,
+        "prices": [
+          10.2,
+          9.99,
+          9.79,
+          10.14,
+          10.31,
+          10.22,
+          10.13,
+          10.81,
+          12.34,
+          13.8,
+          14.45
+        ]
+      },
+      {
+        "from": 115,
+        "to": 116,
+        "prices": [
+          10.2,
+          9.99,
+          9.79,
+          10.13,
+          10.3,
+          10.22,
+          10.13,
+          10.81,
+          12.34,
+          13.79,
+          14.45
+        ]
+      },
+      {
+        "from": 117,
+        "to": 118,
+        "prices": [
+          10.21,
+          10.0,
+          9.79,
+          10.14,
+          10.31,
+          10.22,
+          10.13,
+          10.81,
+          12.35,
+          13.8,
+          14.45
+        ]
+      },
+      {
+        "from": 119,
+        "to": 120,
+        "prices": [
+          10.22,
+          10.01,
+          9.81,
+          10.15,
+          10.32,
+          10.23,
+          10.14,
+          10.82,
+          12.36,
+          13.81,
+          14.47
+        ]
+      },
+      {
+        "from": 121,
+        "to": 122,
+        "prices": [
+          10.23,
+          10.02,
+          9.82,
+          10.17,
+          10.34,
+          10.25,
+          10.16,
+          10.84,
+          12.37,
+          13.83,
+          14.48
+        ]
+      },
+      {
+        "from": 123,
+        "to": 124,
+        "prices": [
+          10.26,
+          10.05,
+          9.84,
+          10.19,
+          10.36,
+          10.27,
+          10.18,
+          10.86,
+          12.4,
+          13.85,
+          14.5
+        ]
+      },
+      {
+        "from": 125,
+        "to": 126,
+        "prices": [
+          10.28,
+          10.07,
+          9.87,
+          10.22,
+          10.38,
+          10.3,
+          10.21,
+          10.89,
+          12.42,
+          13.88,
+          14.53
+        ]
+      },
+      {
+        "from": 127,
+        "to": 128,
+        "prices": [
+          10.31,
+          10.1,
+          9.9,
+          10.25,
+          10.42,
+          10.33,
+          10.24,
+          10.92,
+          12.45,
+          13.91,
+          14.56
+        ]
+      },
+      {
+        "from": 129,
+        "to": 130,
+        "prices": [
+          10.35,
+          10.14,
+          9.93,
+          10.28,
+          10.45,
+          10.36,
+          10.27,
+          10.95,
+          12.49,
+          13.94,
+          14.59
+        ]
+      },
+      {
+        "from": 131,
+        "to": 132,
+        "prices": [
+          10.38,
+          10.17,
+          9.97,
+          10.32,
+          10.49,
+          10.4,
+          10.31,
+          10.99,
+          12.52,
+          13.98,
+          14.63
+        ]
+      },
+      {
+        "from": 133,
+        "to": 134,
+        "prices": [
+          10.42,
+          10.21,
+          10.01,
+          10.36,
+          10.52,
+          10.44,
+          10.35,
+          11.03,
+          12.56,
+          14.01,
+          14.67
+        ]
+      },
+      {
+        "from": 135,
+        "to": 136,
+        "prices": [
+          10.46,
+          10.25,
+          10.05,
+          10.4,
+          10.57,
+          10.48,
+          10.39,
+          11.07,
+          12.6,
+          14.06,
+          14.71
+        ]
+      },
+      {
+        "from": 137,
+        "to": 138,
+        "prices": [
+          10.5,
+          10.29,
+          10.09,
+          10.44,
+          10.61,
+          10.52,
+          10.43,
+          11.11,
+          12.64,
+          14.1,
+          14.75
+        ]
+      },
+      {
+        "from": 139,
+        "to": 140,
+        "prices": [
+          10.55,
+          10.34,
+          10.14,
+          10.48,
+          10.65,
+          10.56,
+          10.47,
+          11.15,
+          12.69,
+          14.14,
+          14.8
+        ]
+      },
+      {
+        "from": 141,
+        "to": 142,
+        "prices": [
+          10.59,
+          10.38,
+          10.18,
+          10.52,
+          10.69,
+          10.61,
+          10.52,
+          11.2,
+          12.73,
+          14.18,
+          14.84
+        ]
+      },
+      {
+        "from": 143,
+        "to": 144,
+        "prices": [
+          10.63,
+          10.42,
+          10.22,
+          10.57,
+          10.74,
+          10.65,
+          10.56,
+          11.24,
+          12.77,
+          14.23,
+          14.88
+        ]
+      },
+      {
+        "from": 145,
+        "to": 146,
+        "prices": [
+          10.68,
+          10.47,
+          10.26,
+          10.61,
+          10.78,
+          10.69,
+          10.6,
+          11.28,
+          12.82,
+          14.27,
+          14.92
+        ]
+      },
+      {
+        "from": 147,
+        "to": 148,
+        "prices": [
+          10.72,
+          10.51,
+          10.31,
+          10.65,
+          10.82,
+          10.73,
+          10.64,
+          11.32,
+          12.86,
+          14.31,
+          14.97
+        ]
+      },
+      {
+        "from": 149,
+        "to": 150,
+        "prices": [
+          10.76,
+          10.55,
+          10.35,
+          10.69,
+          10.86,
+          10.77,
+          10.68,
+          11.36,
+          12.9,
+          14.35,
+          15.01
+        ]
+      },
+      {
+        "from": 151,
+        "to": 152,
+        "prices": [
+          10.79,
+          10.59,
+          10.38,
+          10.73,
+          10.9,
+          10.81,
+          10.72,
+          11.4,
+          12.93,
+          14.39,
+          15.04
+        ]
+      },
+      {
+        "from": 153,
+        "to": 154,
+        "prices": [
+          10.83,
+          10.62,
+          10.42,
+          10.76,
+          10.93,
+          10.84,
+          10.75,
+          11.44,
+          12.97,
+          14.42,
+          15.08
+        ]
+      },
+      {
+        "from": 155,
+        "to": 156,
+        "prices": [
+          10.86,
+          10.65,
+          10.45,
+          10.79,
+          10.96,
+          10.87,
+          10.78,
+          11.47,
+          13.0,
+          14.45,
+          15.11
+        ]
+      },
+      {
+        "from": 157,
+        "to": 158,
+        "prices": [
+          10.89,
+          10.68,
+          10.48,
+          10.82,
+          10.99,
+          10.9,
+          10.81,
+          11.49,
+          13.03,
+          14.48,
+          15.14
+        ]
+      },
+      {
+        "from": 159,
+        "to": 160,
+        "prices": [
+          10.91,
+          10.7,
+          10.5,
+          10.84,
+          11.01,
+          10.93,
+          10.84,
+          11.52,
+          13.05,
+          14.5,
+          15.16
+        ]
+      }
+    ]
+  },
+  "adjustments": [
+    {
+      "group": "wohnlage",
+      "select": "exactly_one",
+      "options": [
+        {
+          "id": "durchschnittlich",
+          "label_de": "Durchschnittliche Lage (hellblau)",
+          "amount": 0.0,
+          "central": false
+        },
+        {
+          "id": "gut",
+          "label_de": "Gute Lage (gelb)",
+          "amount": 0.43,
+          "central": false
+        },
+        {
+          "id": "beste",
+          "label_de": "Beste Lage (hellrot)",
+          "amount": 2.1,
+          "central": false
+        },
+        {
+          "id": "zentral_durchschnittlich",
+          "label_de": "Zentrale durchschnittliche Lage (dunkelblau)",
+          "amount": 0.8,
+          "central": true
+        },
+        {
+          "id": "zentral_gut",
+          "label_de": "Zentrale gute Lage (orange)",
+          "amount": 2.29,
+          "central": true
+        },
+        {
+          "id": "zentral_beste",
+          "label_de": "Zentrale beste Lage (dunkelrot)",
+          "amount": 2.7,
+          "central": true
+        }
+      ]
+    },
+    {
+      "group": "gebaeudetyp",
+      "select": "at_most_one",
+      "options": [
+        {
+          "id": "hochhaus",
+          "label_de": "Hochhaus oder höheres Gebäude (1949-1998, mind. E+6)",
+          "amount": -0.96,
+          "requires": {
+            "period_in": [
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "id": "wohnblock",
+          "label_de": "Wohnblock (freistehend oder zusammenhängend, ohne Aufzug, max. E+5)",
+          "amount": -1.13
+        }
+      ]
+    },
+    {
+      "group": "haustyp",
+      "select": "exactly_one",
+      "options": [
+        {
+          "id": "sehr_einfacher_altbau",
+          "label_de": "Sehr einfacher Altbau",
+          "amount": -2.58,
+          "requires": {
+            "period_in": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "id": "einfacher_altbau",
+          "label_de": "Einfacher Altbau",
+          "amount": -1.21,
+          "requires": {
+            "period_in": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "id": "guter_altbau",
+          "label_de": "Guter Altbau",
+          "amount": 0.36,
+          "requires": {
+            "period_in": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "id": "einfacher_nachkriegsbau",
+          "label_de": "Einfacher Nachkriegsbau (1949-1977, Speicher nicht/teilw. ausgebaut)",
+          "amount": -1.14,
+          "requires": {
+            "period_in": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "id": "anderer_haustyp",
+          "label_de": "Anderer Haustyp (nach 1948)",
+          "amount": 0.0,
+          "requires": {
+            "period_in": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "group": "heizung",
+      "select": "any",
+      "options": [
+        {
+          "id": "unvollstaendige_beheizung",
+          "label_de": "Unvollständige Beheizung",
+          "amount": -2.21
+        },
+        {
+          "id": "fussbodenheizung",
+          "label_de": "Fußbodenheizung (Baujahr vor 1999)",
+          "amount": 1.0,
+          "requires": {
+            "period_in": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "group": "sanitaer",
+      "select": "any",
+      "options": [
+        {
+          "id": "bad_zusatzausstattung",
+          "label_de": "Besondere Zusatzausstattung im Bad",
+          "amount": 0.62
+        },
+        {
+          "id": "handtuchheizkoerper",
+          "label_de": "Handtuchheizkörper (nicht elektrisch)",
+          "amount": 0.62
+        },
+        {
+          "id": "bodengleiche_dusche",
+          "label_de": "Separate bodengleiche Dusche",
+          "amount": 0.62
+        },
+        {
+          "id": "grosses_oder_zweites_bad",
+          "label_de": "Bad mind. 6 m² und/oder zweites Bad",
+          "amount": 0.62
+        },
+        {
+          "id": "modernisiertes_bad",
+          "label_de": "Modernisiertes Bad (Baujahr vor 1999, Modernisierung 2019+)",
+          "amount": 0.62,
+          "requires": {
+            "period_in": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "group": "kueche",
+      "select": "any",
+      "options": [
+        {
+          "id": "offene_kueche",
+          "label_de": "Offene Küche",
+          "amount": 0.55
+        },
+        {
+          "id": "kochfeld",
+          "label_de": "Glaskeramik-/Induktionskochfeld",
+          "amount": 0.53,
+          "requires": {
+            "flag": "kuechengrundausstattung"
+          }
+        },
+        {
+          "id": "kuehlschrank",
+          "label_de": "Kühlschrank oder Kühl-/Gefrierkombination",
+          "amount": 0.53,
+          "requires": {
+            "flag": "kuechengrundausstattung"
+          }
+        },
+        {
+          "id": "geschirrspueler",
+          "label_de": "Geschirrspülmaschine",
+          "amount": 0.53,
+          "requires": {
+            "flag": "kuechengrundausstattung"
+          }
+        }
+      ]
+    },
+    {
+      "group": "fussboden",
+      "select": "exactly_one",
+      "options": [
+        {
+          "id": "ohne_belag",
+          "label_de": "Ohne Fußbodenbelag",
+          "amount": -1.54
+        },
+        {
+          "id": "einfacher_boden",
+          "label_de": "Einfacher Boden",
+          "amount": -1.12
+        },
+        {
+          "id": "guter_boden",
+          "label_de": "Guter Boden",
+          "amount": 1.37
+        },
+        {
+          "id": "weder_noch",
+          "label_de": "Weder ohne Belag noch einfacher noch guter Boden",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "group": "modernisierter_boden",
+      "select": "any",
+      "options": [
+        {
+          "id": "modernisierter_boden",
+          "label_de": "Modernisierter Boden (Baujahr vor 2019, alle Wohnräume 2019+)",
+          "amount": 1.86,
+          "requires": {
+            "period_in": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "group": "aussenbereich",
+      "select": "any",
+      "options": [
+        {
+          "id": "terrasse_balkon",
+          "label_de": "Terrasse/Dachterrasse bzw. Balkon/Loggia mind. 1 m² (Baujahr vor 1999)",
+          "amount": 0.55,
+          "requires": {
+            "period_in": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "group": "weitere",
+      "select": "any",
+      "options": [
+        {
+          "id": "besondere_ausstattung",
+          "label_de": "Besondere Ausstattung (elektr. Rollladen/Jalousie oder Videogegensprechanlage)",
+          "amount": 0.77
+        },
+        {
+          "id": "modernisierte_fenster",
+          "label_de": "Modernisierte Fenster (Baujahr vor 1949)",
+          "amount": 2.1,
+          "requires": {
+            "period_in": [
+              0,
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "range": {
+    "non_central": {
+      "down": 2.81,
+      "up": 2.77
+    },
+    "central": {
+      "down": 3.71,
+      "up": 3.8
+    }
+  },
+  "justified_deviations": [
+    {
+      "id": "warmwasser",
+      "label_de": "Unterschiedliche oder unvollständige Warmwasserversorgung",
+      "max": -0.7
+    },
+    {
+      "id": "rueckgebaeude",
+      "label_de": "Rückgebäude (Baujahr nach 1948)",
+      "max": 0.7,
+      "requires": {
+        "period_in": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "id": "waermedaemmung",
+      "label_de": "Wärmedämmung der Außenwände seit 2019 (Baujahr 1949-1998)",
+      "max": 0.9,
+      "requires": {
+        "period_in": [
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "id": "fassade_besonders",
+      "label_de": "Besonders gestaltete Fassade (Baujahr vor 1949)",
+      "max": 0.4,
+      "requires": {
+        "period_in": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "fassade_nicht_besonders",
+      "label_de": "Keine besonders gestaltete Fassade (Baujahr vor 1949)",
+      "max": -0.25,
+      "requires": {
+        "period_in": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "zusatz",
+      "label_de": "Zusätzliche Begründungen (bis max. Beträge aus Tabelle 3)",
+      "max": null
+    }
+  ]
+}

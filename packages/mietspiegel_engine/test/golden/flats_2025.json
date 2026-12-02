@@ -1,0 +1,810 @@
+[
+  {
+    "name": "F01: Rounding: brochure-style Altbau example, 80,3 m²",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 80.3,
+      "period": 0,
+      "options": [
+        "gut",
+        "guter_altbau",
+        "guter_boden",
+        "terrasse_balkon",
+        "offene_kueche"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 14.25,
+      "range_low_per_m2": 11.44,
+      "range_high_per_m2": 17.02,
+      "average_monthly": 1144.28,
+      "range_low_monthly": 918.63,
+      "range_high_monthly": 1366.71,
+      "with_deviations_per_m2": 14.25
+    },
+    "notes": "Also entered by hand click by click; identical result. \"Gebäudetyp: keine\" = option \"Anderer Gebäudetyp\". The Elektrogeräte step is shown even with Küchengrundausstattung = Nein (with warning icons); answered \"Keines dieser Elektrogeräte\"."
+  },
+  {
+    "name": "F02: Rounding: half-m² area, post-war",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 47.5,
+      "period": 3,
+      "options": [
+        "durchschnittlich",
+        "anderer_haustyp",
+        "einfacher_boden"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 11.85,
+      "range_low_per_m2": 9.04,
+      "range_high_per_m2": 14.62,
+      "average_monthly": 562.88,
+      "range_low_monthly": 429.4,
+      "range_high_monthly": 694.45,
+      "with_deviations_per_m2": 11.85
+    },
+    "notes": "No rejection. Abweichungen page shows the static warning that \"besonders gestaltete Fassade\" only applies before 1949 (no input made)."
+  },
+  {
+    "name": "F03: Rounding: half-m² area, 1978-1988",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 63.5,
+      "period": 5,
+      "options": [
+        "gut",
+        "anderer_haustyp",
+        "guter_boden",
+        "besondere_ausstattung"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 14.39,
+      "range_low_per_m2": 11.58,
+      "range_high_per_m2": 17.16,
+      "average_monthly": 913.77,
+      "range_low_monthly": 735.33,
+      "range_high_monthly": 1089.66,
+      "with_deviations_per_m2": 14.39
+    },
+    "notes": "No rejection. 913,765 rounds to 913,77: half-up, not banker's rounding."
+  },
+  {
+    "name": "F04: Rounding: central location, 1999-2008",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 91.5,
+      "period": 7,
+      "options": [
+        "zentral_gut",
+        "anderer_haustyp",
+        "guter_boden",
+        "offene_kueche"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 15.43,
+      "range_low_per_m2": 11.72,
+      "range_high_per_m2": 19.23,
+      "average_monthly": 1411.85,
+      "range_low_monthly": 1072.38,
+      "range_high_monthly": 1759.55,
+      "with_deviations_per_m2": 15.43
+    },
+    "notes": "No rejection. 1.411,845 → 1.411,85 and 1.759,545 → 1.759,55: half-up."
+  },
+  {
+    "name": "F05: Area edge: minimum 20 m²",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 20,
+      "period": 8,
+      "options": [
+        "durchschnittlich",
+        "anderer_haustyp",
+        "weder_noch"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 21.5,
+      "range_low_per_m2": 18.69,
+      "range_high_per_m2": 24.27,
+      "average_monthly": 430.0,
+      "range_low_monthly": 373.8,
+      "range_high_monthly": 485.4,
+      "with_deviations_per_m2": 21.5
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F06: Area edge: maximum 160 m², beste Lage",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 160,
+      "period": 0,
+      "options": [
+        "beste",
+        "guter_altbau",
+        "guter_boden",
+        "modernisierte_fenster",
+        "terrasse_balkon"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 17.39,
+      "range_low_per_m2": 14.58,
+      "range_high_per_m2": 20.16,
+      "average_monthly": 2782.4,
+      "range_low_monthly": 2332.8,
+      "range_high_monthly": 3225.6,
+      "with_deviations_per_m2": 17.39
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F07: Category edge: exactly 80,00 m² (row 79-80)",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 80.0,
+      "period": 6,
+      "options": [
+        "durchschnittlich",
+        "anderer_haustyp",
+        "weder_noch"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 10.99,
+      "range_low_per_m2": 8.18,
+      "range_high_per_m2": 13.76,
+      "average_monthly": 879.2,
+      "range_low_monthly": 654.4,
+      "range_high_monthly": 1100.8,
+      "with_deviations_per_m2": 10.99
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F08: Category edge: 80,01 m² (should jump to row 81-82)",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 80.01,
+      "period": 6,
+      "options": [
+        "durchschnittlich",
+        "anderer_haustyp",
+        "weder_noch"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 10.91,
+      "range_low_per_m2": 8.1,
+      "range_high_per_m2": 13.68,
+      "average_monthly": 872.91,
+      "range_low_monthly": 648.08,
+      "range_high_monthly": 1094.54,
+      "with_deviations_per_m2": 10.91
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F09: Lowest case: sehr einfacher Altbau, incomplete heating",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 35,
+      "period": 2,
+      "options": [
+        "durchschnittlich",
+        "sehr_einfacher_altbau",
+        "einfacher_boden",
+        "unvollstaendige_beheizung"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 8.7,
+      "range_low_per_m2": 5.89,
+      "range_high_per_m2": 11.47,
+      "average_monthly": 304.5,
+      "range_low_monthly": 206.15,
+      "range_high_monthly": 401.45,
+      "with_deviations_per_m2": 8.7
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F10: Zentrale durchschnittliche Lage, einfacher Altbau",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 72,
+      "period": 1,
+      "options": [
+        "zentral_durchschnittlich",
+        "einfacher_altbau",
+        "guter_boden"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 12.18,
+      "range_low_per_m2": 8.47,
+      "range_high_per_m2": 15.98,
+      "average_monthly": 876.96,
+      "range_low_monthly": 609.84,
+      "range_high_monthly": 1150.56,
+      "with_deviations_per_m2": 12.18
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F11: Maximum surcharges: zentrale beste Lage, everything",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 105,
+      "period": 0,
+      "options": [
+        "zentral_beste",
+        "guter_altbau",
+        "guter_boden",
+        "bad_zusatzausstattung",
+        "handtuchheizkoerper",
+        "bodengleiche_dusche",
+        "grosses_oder_zweites_bad",
+        "modernisiertes_bad",
+        "modernisierte_fenster",
+        "modernisierter_boden",
+        "terrasse_balkon",
+        "besondere_ausstattung"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 23.08,
+      "range_low_per_m2": 19.37,
+      "range_high_per_m2": 26.88,
+      "average_monthly": 2423.4,
+      "range_low_monthly": 2033.85,
+      "range_high_monthly": 2822.4,
+      "with_deviations_per_m2": 23.08
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F12: Year boundary 1949: einfacher Nachkriegsbau + Wohnblock",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 58,
+      "period": 3,
+      "options": [
+        "durchschnittlich",
+        "einfacher_nachkriegsbau",
+        "wohnblock",
+        "einfacher_boden"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 8.7,
+      "range_low_per_m2": 5.89,
+      "range_high_per_m2": 11.47,
+      "average_monthly": 504.6,
+      "range_low_monthly": 341.62,
+      "range_high_monthly": 665.26,
+      "with_deviations_per_m2": 8.7
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F13: Year boundary 1948: same flat as F12 one class earlier",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 58,
+      "period": 2,
+      "options": [
+        "durchschnittlich",
+        "einfacher_altbau",
+        "wohnblock",
+        "einfacher_boden"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 8.28,
+      "range_low_per_m2": 5.47,
+      "range_high_per_m2": 11.05,
+      "average_monthly": 480.24,
+      "range_low_monthly": 317.26,
+      "range_high_monthly": 640.9,
+      "with_deviations_per_m2": 8.28
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F14: Year boundary 1977: Nachkriegsbau + Hochhaus",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 66,
+      "period": 4,
+      "options": [
+        "gut",
+        "einfacher_nachkriegsbau",
+        "hochhaus",
+        "guter_boden",
+        "terrasse_balkon"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 12.06,
+      "range_low_per_m2": 9.25,
+      "range_high_per_m2": 14.83,
+      "average_monthly": 795.96,
+      "range_low_monthly": 610.5,
+      "range_high_monthly": 978.78,
+      "with_deviations_per_m2": 12.06
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F15: Year boundary 1978: same as F14 one class later",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 66,
+      "period": 5,
+      "options": [
+        "gut",
+        "anderer_haustyp",
+        "hochhaus",
+        "guter_boden",
+        "terrasse_balkon"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 13.11,
+      "range_low_per_m2": 10.3,
+      "range_high_per_m2": 15.88,
+      "average_monthly": 865.26,
+      "range_low_monthly": 679.8,
+      "range_high_monthly": 1048.08,
+      "with_deviations_per_m2": 13.11
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F16: Year boundary 1998: floor heating, modernised bath, balcony",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 88,
+      "period": 6,
+      "options": [
+        "zentral_gut",
+        "anderer_haustyp",
+        "fussbodenheizung",
+        "modernisiertes_bad",
+        "terrasse_balkon",
+        "guter_boden"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 16.51,
+      "range_low_per_m2": 12.8,
+      "range_high_per_m2": 20.31,
+      "average_monthly": 1452.88,
+      "range_low_monthly": 1126.4,
+      "range_high_monthly": 1787.28,
+      "with_deviations_per_m2": 16.51
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F17: Year boundary 1999: same flat, pre-1999 surcharges gone",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 88,
+      "period": 7,
+      "options": [
+        "zentral_gut",
+        "anderer_haustyp",
+        "guter_boden"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 15.02,
+      "range_low_per_m2": 11.31,
+      "range_high_per_m2": 18.82,
+      "average_monthly": 1321.76,
+      "range_low_monthly": 995.28,
+      "range_high_monthly": 1656.16,
+      "with_deviations_per_m2": 15.02
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F18: Year boundary 2018: modernised floor",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 75,
+      "period": 8,
+      "options": [
+        "beste",
+        "anderer_haustyp",
+        "modernisierter_boden",
+        "guter_boden"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 18.71,
+      "range_low_per_m2": 15.9,
+      "range_high_per_m2": 21.48,
+      "average_monthly": 1403.25,
+      "range_low_monthly": 1192.5,
+      "range_high_monthly": 1611.0,
+      "with_deviations_per_m2": 18.71
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F19: Year boundary 2019: same flat without modernised floor",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 75,
+      "period": 9,
+      "options": [
+        "beste",
+        "anderer_haustyp",
+        "guter_boden"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 18.31,
+      "range_low_per_m2": 15.5,
+      "range_high_per_m2": 21.08,
+      "average_monthly": 1373.25,
+      "range_low_monthly": 1162.5,
+      "range_high_monthly": 1581.0,
+      "with_deviations_per_m2": 18.31
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F20: Newest class 2022-2023, full kitchen",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 42,
+      "period": 10,
+      "options": [
+        "gut",
+        "anderer_haustyp",
+        "guter_boden",
+        "offene_kueche",
+        "kochfeld",
+        "kuehlschrank",
+        "geschirrspueler"
+      ],
+      "flags": [
+        "kuechengrundausstattung"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 22.06,
+      "range_low_per_m2": 19.25,
+      "range_high_per_m2": 24.83,
+      "average_monthly": 926.52,
+      "range_low_monthly": 808.5,
+      "range_high_monthly": 1042.86,
+      "with_deviations_per_m2": 22.06
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F21: No floor covering + incomplete heating",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 54,
+      "period": 5,
+      "options": [
+        "durchschnittlich",
+        "anderer_haustyp",
+        "ohne_belag",
+        "unvollstaendige_beheizung"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 8.71,
+      "range_low_per_m2": 5.9,
+      "range_high_per_m2": 11.48,
+      "average_monthly": 470.34,
+      "range_low_monthly": 318.6,
+      "range_high_monthly": 619.92,
+      "with_deviations_per_m2": 8.71
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F22: Large flat, central average, two bath surcharges",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 120,
+      "period": 4,
+      "options": [
+        "zentral_durchschnittlich",
+        "anderer_haustyp",
+        "weder_noch",
+        "bad_zusatzausstattung",
+        "grosses_oder_zweites_bad"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 12.36,
+      "range_low_per_m2": 8.65,
+      "range_high_per_m2": 16.16,
+      "average_monthly": 1483.2,
+      "range_low_monthly": 1038.0,
+      "range_high_monthly": 1939.2,
+      "with_deviations_per_m2": 12.36
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F23: Inclusive rent: heating + cable TV (per-flat ÷ area)",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 50,
+      "period": 5,
+      "options": [
+        "durchschnittlich",
+        "anderer_haustyp",
+        "weder_noch"
+      ],
+      "operating_costs": [
+        "heizung_warmwasser",
+        "kabelfernsehen"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 14.59,
+      "range_low_per_m2": 11.78,
+      "range_high_per_m2": 17.36,
+      "average_monthly": 729.67,
+      "range_low_monthly": 589.17,
+      "range_high_monthly": 868.17,
+      "with_deviations_per_m2": 14.59
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F24: Inclusive rent: several items incl. antenna on odd area",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 68.4,
+      "period": 3,
+      "options": [
+        "gut",
+        "anderer_haustyp",
+        "einfacher_boden"
+      ],
+      "operating_costs": [
+        "wasser_abwasser",
+        "muellabfuhr",
+        "grundsteuer",
+        "hausmeister",
+        "aufzug",
+        "gemeinschaftsantenne"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 12.35,
+      "range_low_per_m2": 9.54,
+      "range_high_per_m2": 15.12,
+      "average_monthly": 844.55,
+      "range_low_monthly": 652.34,
+      "range_high_monthly": 1034.01,
+      "with_deviations_per_m2": 12.35
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F25: Justified deviation within limits",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 70,
+      "period": 4,
+      "options": [
+        "durchschnittlich",
+        "anderer_haustyp",
+        "guter_boden"
+      ],
+      "deviations": {
+        "waermedaemmung": 0.5
+      }
+    },
+    "expected": {
+      "average_per_m2": 12.99,
+      "range_low_per_m2": 10.18,
+      "range_high_per_m2": 15.76,
+      "average_monthly": 909.3,
+      "range_low_monthly": 712.6,
+      "range_high_monthly": 1103.2,
+      "with_deviations_per_m2": 13.49
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F26: Justified deviations exceeding the range (clamping)",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 70,
+      "period": 4,
+      "options": [
+        "durchschnittlich",
+        "anderer_haustyp",
+        "guter_boden"
+      ],
+      "deviations": {
+        "rueckgebaeude": 0.7,
+        "waermedaemmung": 0.9,
+        "zusatz": 2.0
+      }
+    },
+    "expected": {
+      "average_per_m2": 12.99,
+      "range_low_per_m2": 10.18,
+      "range_high_per_m2": 15.76,
+      "average_monthly": 909.3,
+      "range_low_monthly": 712.6,
+      "range_high_monthly": 1103.2,
+      "with_deviations_per_m2": 15.76
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F27: Negative deviations (hot water, plain facade)",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 45,
+      "period": 1,
+      "options": [
+        "durchschnittlich",
+        "einfacher_altbau",
+        "einfacher_boden"
+      ],
+      "deviations": {
+        "warmwasser": -0.7,
+        "fassade_nicht_besonders": -0.25
+      }
+    },
+    "expected": {
+      "average_per_m2": 10.74,
+      "range_low_per_m2": 7.93,
+      "range_high_per_m2": 13.51,
+      "average_monthly": 483.3,
+      "range_low_monthly": 356.85,
+      "range_high_monthly": 607.95,
+      "with_deviations_per_m2": 9.79
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F28: Zentrale beste Lage + decorated facade",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 99.9,
+      "period": 0,
+      "options": [
+        "zentral_beste",
+        "guter_altbau",
+        "guter_boden"
+      ],
+      "deviations": {
+        "fassade_besonders": 0.4
+      }
+    },
+    "expected": {
+      "average_per_m2": 14.82,
+      "range_low_per_m2": 11.11,
+      "range_high_per_m2": 18.62,
+      "average_monthly": 1480.52,
+      "range_low_monthly": 1109.89,
+      "range_high_monthly": 1860.14,
+      "with_deviations_per_m2": 15.22
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F29: Small new flat, central, hob only",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 30.5,
+      "period": 9,
+      "options": [
+        "zentral_durchschnittlich",
+        "anderer_haustyp",
+        "guter_boden",
+        "offene_kueche",
+        "kochfeld"
+      ],
+      "flags": [
+        "kuechengrundausstattung"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 22.85,
+      "range_low_per_m2": 19.14,
+      "range_high_per_m2": 26.65,
+      "average_monthly": 696.93,
+      "range_low_monthly": 583.77,
+      "range_high_monthly": 812.83,
+      "with_deviations_per_m2": 22.85
+    },
+    "notes": "No rejection. Range uses the central offsets (−3,71 / +3,80). 696,925 → 696,93 and 812,825 → 812,83: half-up."
+  },
+  {
+    "name": "F30: Hochhaus 1989-1998, bath and equipment surcharges",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 110,
+      "period": 6,
+      "options": [
+        "beste",
+        "anderer_haustyp",
+        "hochhaus",
+        "guter_boden",
+        "besondere_ausstattung",
+        "handtuchheizkoerper",
+        "bodengleiche_dusche"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 14.67,
+      "range_low_per_m2": 11.86,
+      "range_high_per_m2": 17.44,
+      "average_monthly": 1613.7,
+      "range_low_monthly": 1304.6,
+      "range_high_monthly": 1918.4,
+      "with_deviations_per_m2": 14.67
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F31: Category edge: 22,5 m² (row 23-24)",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 22.5,
+      "period": 7,
+      "options": [
+        "gut",
+        "anderer_haustyp",
+        "guter_boden"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 20.98,
+      "range_low_per_m2": 18.17,
+      "range_high_per_m2": 23.75,
+      "average_monthly": 472.05,
+      "range_low_monthly": 408.83,
+      "range_high_monthly": 534.38,
+      "with_deviations_per_m2": 20.98
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  },
+  {
+    "name": "F32: Large Altbau with decimals, no floor category",
+    "recorded": "2026-12-01",
+    "input": {
+      "area": 137.3,
+      "period": 2,
+      "options": [
+        "gut",
+        "einfacher_altbau",
+        "weder_noch"
+      ]
+    },
+    "expected": {
+      "average_per_m2": 9.31,
+      "range_low_per_m2": 6.5,
+      "range_high_per_m2": 12.08,
+      "average_monthly": 1278.26,
+      "range_low_monthly": 892.45,
+      "range_high_monthly": 1658.58,
+      "with_deviations_per_m2": 9.31
+    },
+    "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+  }
+]

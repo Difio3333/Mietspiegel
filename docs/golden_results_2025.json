@@ -1,0 +1,787 @@
+{
+  "source": "https://2025.mietspiegel-muenchen.de/berechnung.html",
+  "collected": "2026-12-01",
+  "betriebskosten": "Nettomiete",
+  "flats": {
+    "F01": {
+      "wohnflaeche": "80.30",
+      "result": {
+        "average": {
+          "eur_m2": "14.25",
+          "eur_month": "1144.28"
+        },
+        "range_low": {
+          "eur_m2": "11.44",
+          "eur_month": "918.63"
+        },
+        "range_high": {
+          "eur_m2": "17.02",
+          "eur_month": "1366.71"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "14.25",
+        "eur_month": "1144.28"
+      },
+      "calculator_messages": [],
+      "notes": "Also entered by hand click by click; identical result. \"Gebäudetyp: keine\" = option \"Anderer Gebäudetyp\". The Elektrogeräte step is shown even with Küchengrundausstattung = Nein (with warning icons); answered \"Keines dieser Elektrogeräte\"."
+    },
+    "F02": {
+      "wohnflaeche": "47.50",
+      "result": {
+        "average": {
+          "eur_m2": "11.85",
+          "eur_month": "562.88"
+        },
+        "range_low": {
+          "eur_m2": "9.04",
+          "eur_month": "429.40"
+        },
+        "range_high": {
+          "eur_m2": "14.62",
+          "eur_month": "694.45"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "11.85",
+        "eur_month": "562.88"
+      },
+      "calculator_messages": [],
+      "notes": "No rejection. Abweichungen page shows the static warning that \"besonders gestaltete Fassade\" only applies before 1949 (no input made)."
+    },
+    "F03": {
+      "wohnflaeche": "63.50",
+      "result": {
+        "average": {
+          "eur_m2": "14.39",
+          "eur_month": "913.77"
+        },
+        "range_low": {
+          "eur_m2": "11.58",
+          "eur_month": "735.33"
+        },
+        "range_high": {
+          "eur_m2": "17.16",
+          "eur_month": "1089.66"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "14.39",
+        "eur_month": "913.77"
+      },
+      "calculator_messages": [],
+      "notes": "No rejection. 913,765 rounds to 913,77: half-up, not banker's rounding."
+    },
+    "F04": {
+      "wohnflaeche": "91.50",
+      "result": {
+        "average": {
+          "eur_m2": "15.43",
+          "eur_month": "1411.85"
+        },
+        "range_low": {
+          "eur_m2": "11.72",
+          "eur_month": "1072.38"
+        },
+        "range_high": {
+          "eur_m2": "19.23",
+          "eur_month": "1759.55"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "15.43",
+        "eur_month": "1411.85"
+      },
+      "calculator_messages": [],
+      "notes": "No rejection. 1.411,845 → 1.411,85 and 1.759,545 → 1.759,55: half-up."
+    },
+    "F05": {
+      "wohnflaeche": "20.00",
+      "result": {
+        "average": {
+          "eur_m2": "21.50",
+          "eur_month": "430.00"
+        },
+        "range_low": {
+          "eur_m2": "18.69",
+          "eur_month": "373.80"
+        },
+        "range_high": {
+          "eur_m2": "24.27",
+          "eur_month": "485.40"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "21.50",
+        "eur_month": "430.00"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F06": {
+      "wohnflaeche": "160.00",
+      "result": {
+        "average": {
+          "eur_m2": "17.39",
+          "eur_month": "2782.40"
+        },
+        "range_low": {
+          "eur_m2": "14.58",
+          "eur_month": "2332.80"
+        },
+        "range_high": {
+          "eur_m2": "20.16",
+          "eur_month": "3225.60"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "17.39",
+        "eur_month": "2782.40"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F07": {
+      "wohnflaeche": "80.00",
+      "result": {
+        "average": {
+          "eur_m2": "10.99",
+          "eur_month": "879.20"
+        },
+        "range_low": {
+          "eur_m2": "8.18",
+          "eur_month": "654.40"
+        },
+        "range_high": {
+          "eur_m2": "13.76",
+          "eur_month": "1100.80"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "10.99",
+        "eur_month": "879.20"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F08": {
+      "wohnflaeche": "80.01",
+      "result": {
+        "average": {
+          "eur_m2": "10.91",
+          "eur_month": "872.91"
+        },
+        "range_low": {
+          "eur_m2": "8.10",
+          "eur_month": "648.08"
+        },
+        "range_high": {
+          "eur_m2": "13.68",
+          "eur_month": "1094.54"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "10.91",
+        "eur_month": "872.91"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F09": {
+      "wohnflaeche": "35.00",
+      "result": {
+        "average": {
+          "eur_m2": "8.70",
+          "eur_month": "304.50"
+        },
+        "range_low": {
+          "eur_m2": "5.89",
+          "eur_month": "206.15"
+        },
+        "range_high": {
+          "eur_m2": "11.47",
+          "eur_month": "401.45"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "8.70",
+        "eur_month": "304.50"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F10": {
+      "wohnflaeche": "72.00",
+      "result": {
+        "average": {
+          "eur_m2": "12.18",
+          "eur_month": "876.96"
+        },
+        "range_low": {
+          "eur_m2": "8.47",
+          "eur_month": "609.84"
+        },
+        "range_high": {
+          "eur_m2": "15.98",
+          "eur_month": "1150.56"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "12.18",
+        "eur_month": "876.96"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F11": {
+      "wohnflaeche": "105.00",
+      "result": {
+        "average": {
+          "eur_m2": "23.08",
+          "eur_month": "2423.40"
+        },
+        "range_low": {
+          "eur_m2": "19.37",
+          "eur_month": "2033.85"
+        },
+        "range_high": {
+          "eur_m2": "26.88",
+          "eur_month": "2822.40"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "23.08",
+        "eur_month": "2423.40"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F12": {
+      "wohnflaeche": "58.00",
+      "result": {
+        "average": {
+          "eur_m2": "8.70",
+          "eur_month": "504.60"
+        },
+        "range_low": {
+          "eur_m2": "5.89",
+          "eur_month": "341.62"
+        },
+        "range_high": {
+          "eur_m2": "11.47",
+          "eur_month": "665.26"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "8.70",
+        "eur_month": "504.60"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F13": {
+      "wohnflaeche": "58.00",
+      "result": {
+        "average": {
+          "eur_m2": "8.28",
+          "eur_month": "480.24"
+        },
+        "range_low": {
+          "eur_m2": "5.47",
+          "eur_month": "317.26"
+        },
+        "range_high": {
+          "eur_m2": "11.05",
+          "eur_month": "640.90"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "8.28",
+        "eur_month": "480.24"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F14": {
+      "wohnflaeche": "66.00",
+      "result": {
+        "average": {
+          "eur_m2": "12.06",
+          "eur_month": "795.96"
+        },
+        "range_low": {
+          "eur_m2": "9.25",
+          "eur_month": "610.50"
+        },
+        "range_high": {
+          "eur_m2": "14.83",
+          "eur_month": "978.78"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "12.06",
+        "eur_month": "795.96"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F15": {
+      "wohnflaeche": "66.00",
+      "result": {
+        "average": {
+          "eur_m2": "13.11",
+          "eur_month": "865.26"
+        },
+        "range_low": {
+          "eur_m2": "10.30",
+          "eur_month": "679.80"
+        },
+        "range_high": {
+          "eur_m2": "15.88",
+          "eur_month": "1048.08"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "13.11",
+        "eur_month": "865.26"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F16": {
+      "wohnflaeche": "88.00",
+      "result": {
+        "average": {
+          "eur_m2": "16.51",
+          "eur_month": "1452.88"
+        },
+        "range_low": {
+          "eur_m2": "12.80",
+          "eur_month": "1126.40"
+        },
+        "range_high": {
+          "eur_m2": "20.31",
+          "eur_month": "1787.28"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "16.51",
+        "eur_month": "1452.88"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F17": {
+      "wohnflaeche": "88.00",
+      "result": {
+        "average": {
+          "eur_m2": "15.02",
+          "eur_month": "1321.76"
+        },
+        "range_low": {
+          "eur_m2": "11.31",
+          "eur_month": "995.28"
+        },
+        "range_high": {
+          "eur_m2": "18.82",
+          "eur_month": "1656.16"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "15.02",
+        "eur_month": "1321.76"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F18": {
+      "wohnflaeche": "75.00",
+      "result": {
+        "average": {
+          "eur_m2": "18.71",
+          "eur_month": "1403.25"
+        },
+        "range_low": {
+          "eur_m2": "15.90",
+          "eur_month": "1192.50"
+        },
+        "range_high": {
+          "eur_m2": "21.48",
+          "eur_month": "1611.00"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "18.71",
+        "eur_month": "1403.25"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F19": {
+      "wohnflaeche": "75.00",
+      "result": {
+        "average": {
+          "eur_m2": "18.31",
+          "eur_month": "1373.25"
+        },
+        "range_low": {
+          "eur_m2": "15.50",
+          "eur_month": "1162.50"
+        },
+        "range_high": {
+          "eur_m2": "21.08",
+          "eur_month": "1581.00"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "18.31",
+        "eur_month": "1373.25"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F20": {
+      "wohnflaeche": "42.00",
+      "result": {
+        "average": {
+          "eur_m2": "22.06",
+          "eur_month": "926.52"
+        },
+        "range_low": {
+          "eur_m2": "19.25",
+          "eur_month": "808.50"
+        },
+        "range_high": {
+          "eur_m2": "24.83",
+          "eur_month": "1042.86"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "22.06",
+        "eur_month": "926.52"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F21": {
+      "wohnflaeche": "54.00",
+      "result": {
+        "average": {
+          "eur_m2": "8.71",
+          "eur_month": "470.34"
+        },
+        "range_low": {
+          "eur_m2": "5.90",
+          "eur_month": "318.60"
+        },
+        "range_high": {
+          "eur_m2": "11.48",
+          "eur_month": "619.92"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "8.71",
+        "eur_month": "470.34"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F22": {
+      "wohnflaeche": "120.00",
+      "result": {
+        "average": {
+          "eur_m2": "12.36",
+          "eur_month": "1483.20"
+        },
+        "range_low": {
+          "eur_m2": "8.65",
+          "eur_month": "1038.00"
+        },
+        "range_high": {
+          "eur_m2": "16.16",
+          "eur_month": "1939.20"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "12.36",
+        "eur_month": "1483.20"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F23": {
+      "wohnflaeche": "50.00",
+      "result": {
+        "average": {
+          "eur_m2": "14.59",
+          "eur_month": "729.67"
+        },
+        "range_low": {
+          "eur_m2": "11.78",
+          "eur_month": "589.17"
+        },
+        "range_high": {
+          "eur_m2": "17.36",
+          "eur_month": "868.17"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "14.59",
+        "eur_month": "729.67"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F24": {
+      "wohnflaeche": "68.40",
+      "result": {
+        "average": {
+          "eur_m2": "12.35",
+          "eur_month": "844.55"
+        },
+        "range_low": {
+          "eur_m2": "9.54",
+          "eur_month": "652.34"
+        },
+        "range_high": {
+          "eur_m2": "15.12",
+          "eur_month": "1034.01"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "12.35",
+        "eur_month": "844.55"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F25": {
+      "wohnflaeche": "70.00",
+      "result": {
+        "average": {
+          "eur_m2": "12.99",
+          "eur_month": "909.30"
+        },
+        "range_low": {
+          "eur_m2": "10.18",
+          "eur_month": "712.60"
+        },
+        "range_high": {
+          "eur_m2": "15.76",
+          "eur_month": "1103.20"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "13.49",
+        "eur_month": "944.30"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F26": {
+      "wohnflaeche": "70.00",
+      "result": {
+        "average": {
+          "eur_m2": "12.99",
+          "eur_month": "909.30"
+        },
+        "range_low": {
+          "eur_m2": "10.18",
+          "eur_month": "712.60"
+        },
+        "range_high": {
+          "eur_m2": "15.76",
+          "eur_month": "1103.20"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "15.76",
+        "eur_month": "1103.20"
+      },
+      "calculator_messages": [
+        "Calculator: '3,60 Euro/m²/Monat sind nicht zulässig wegen Überschreitung der Schwankungsbreite. Begründete Abweichungen werden auf den maximal zulässigen Wert von 2,77 Euro/m²/Monat gekappt.'"
+      ],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F27": {
+      "wohnflaeche": "45.00",
+      "result": {
+        "average": {
+          "eur_m2": "10.74",
+          "eur_month": "483.30"
+        },
+        "range_low": {
+          "eur_m2": "7.93",
+          "eur_month": "356.85"
+        },
+        "range_high": {
+          "eur_m2": "13.51",
+          "eur_month": "607.95"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "9.79",
+        "eur_month": "440.55"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F28": {
+      "wohnflaeche": "99.90",
+      "result": {
+        "average": {
+          "eur_m2": "14.82",
+          "eur_month": "1480.52"
+        },
+        "range_low": {
+          "eur_m2": "11.11",
+          "eur_month": "1109.89"
+        },
+        "range_high": {
+          "eur_m2": "18.62",
+          "eur_month": "1860.14"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "15.22",
+        "eur_month": "1520.48"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F29": {
+      "wohnflaeche": "30.50",
+      "result": {
+        "average": {
+          "eur_m2": "22.85",
+          "eur_month": "696.93"
+        },
+        "range_low": {
+          "eur_m2": "19.14",
+          "eur_month": "583.77"
+        },
+        "range_high": {
+          "eur_m2": "26.65",
+          "eur_month": "812.83"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "22.85",
+        "eur_month": "696.93"
+      },
+      "calculator_messages": [],
+      "notes": "No rejection. Range uses the central offsets (−3,71 / +3,80). 696,925 → 696,93 and 812,825 → 812,83: half-up."
+    },
+    "F30": {
+      "wohnflaeche": "110.00",
+      "result": {
+        "average": {
+          "eur_m2": "14.67",
+          "eur_month": "1613.70"
+        },
+        "range_low": {
+          "eur_m2": "11.86",
+          "eur_month": "1304.60"
+        },
+        "range_high": {
+          "eur_m2": "17.44",
+          "eur_month": "1918.40"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "14.67",
+        "eur_month": "1613.70"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F31": {
+      "wohnflaeche": "22.50",
+      "result": {
+        "average": {
+          "eur_m2": "20.98",
+          "eur_month": "472.05"
+        },
+        "range_low": {
+          "eur_m2": "18.17",
+          "eur_month": "408.83"
+        },
+        "range_high": {
+          "eur_m2": "23.75",
+          "eur_month": "534.38"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "20.98",
+        "eur_month": "472.05"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    },
+    "F32": {
+      "wohnflaeche": "137.30",
+      "result": {
+        "average": {
+          "eur_m2": "9.31",
+          "eur_month": "1278.26"
+        },
+        "range_low": {
+          "eur_m2": "6.50",
+          "eur_month": "892.45"
+        },
+        "range_high": {
+          "eur_m2": "12.08",
+          "eur_month": "1658.58"
+        }
+      },
+      "mit_begruendeten_abweichungen": {
+        "eur_m2": "9.31",
+        "eur_month": "1278.26"
+      },
+      "calculator_messages": [],
+      "notes": "Entered by Claude Code through the calculator UI (Neue Berechnung, then every step). The calculator's 'Ihre Angaben' summary was checked against the planned answers."
+    }
+  },
+  "rounding_finding": "eur_month = round_half_up(eur_m2_rounded * wohnflaeche, 2) in decimal arithmetic. Matches all 15 values. Banker's rounding fails F03/F04/F29; binary float rounding fails F01/F03/F29.",
+  "warning_cases": {
+    "W1": {
+      "input": {
+        "area": 60,
+        "period": 5,
+        "options": [
+          "durchschnittlich",
+          "anderer_haustyp",
+          "weder_noch",
+          "kochfeld",
+          "kuehlschrank",
+          "geschirrspueler"
+        ]
+      },
+      "outcome": "blocked",
+      "calculator_messages": [
+        "Konflikt! Zuschläge für Elektrogeräte dürfen nur vergeben werden, wenn Ihr*e Vermieter*in als Grundausstattung eine Spülmöglichkeit und Einbauschränke (auch Kücheninsel/Küchenblock) zur Verfügung gestellt hat Bitte ändern Sie Ihre Eingabe."
+      ],
+      "notes": "Appliances without Küchengrundausstattung: the calculator does not let you continue past the Elektrogeräte step."
+    },
+    "W2": {
+      "input": {
+        "area": 60,
+        "period": 0,
+        "options": [
+          "durchschnittlich",
+          "einfacher_altbau",
+          "weder_noch"
+        ],
+        "deviations": {
+          "waermedaemmung": 0.5
+        }
+      },
+      "outcome": "blocked",
+      "calculator_messages": [
+        "Berechnung ist nicht möglich, bitte lösen Sie erst Ihre Konflikte!",
+        "Konflikt! Das Merkmal Wärmedämmung der Außenwände findet nur Anwendung, wenn im Berechnungsschritt \"Baujahr\" ein Baujahr nach 1948 und vor 1999 ausgewählt wurde. Bitte ändern Sie Ihre Eingabe."
+      ],
+      "notes": "Out-of-period deviations show only a 'Warnung' while the field is empty; entering a value turns it into a blocking 'Konflikt'."
+    }
+  }
+}

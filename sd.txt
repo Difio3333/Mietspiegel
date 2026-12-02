@@ -1,0 +1,134 @@
+# Mietspiegel München App — Project Pitch
+
+> Working title: **Mietcheck München** (placeholder)
+> Status: Idea / pre-development · Solo project · Target: iOS + Android from one codebase (Flutter)
+
+---
+
+## 1. The Problem
+
+The Munich rent index (*Mietspiegel für München*) is the legal basis for rent increases and the *Mietpreisbremse* (rent brake) in Munich. It applies to roughly 500,000 privately financed flats.
+
+The city offers a free online calculator at <https://2025.mietspiegel-muenchen.de/>. It's accurate, but it has some weaknesses:
+
+- It's a website, not an app. It's not built for phones and doesn't save anything.
+- Many criteria are hard to judge for laypeople. *Is my floor "gehoben"? Are my windows "Isolierverglasung" or "Wärmeschutzverglasung"? Which construction-age bracket applies?*
+- It's German only.
+- In 2018, Munich district committee 18 (Untergiesing-Harlaching) proposed a **"Münchner Mietrechner App"**. The city pointed to the existing website, and no app was ever built.
+
+## 2. The Idea
+
+A mobile app that does exactly what the official calculator does, with a better guided UX. The main feature is **visual reference images** that help users classify their flat correctly.
+
+### Phase 1 scope (MVP): a faithful 1:1 implementation
+
+The first version deliberately adds **no** new calculation logic. It reproduces the official Mietspiegel 2025 calculation:
+
+1. Same inputs, same criteria, same order of steps as the official calculator.
+2. Same output: the local comparison rent (*ortsübliche Vergleichsmiete*), as €/m² and €/month, including the range (*Spanne*) if the official tool shows one.
+3. Every criterion screen gets an **image slot** for reference pictures (see §4).
+4. A clear disclaimer: *"Informational only, not legally binding. For the official calculation see mietspiegel-muenchen.de."*
+
+**Acceptance criterion for Phase 1:** for at least 30 test flats, the app gives the same result as the official calculator, to the cent.
+
+### Later phases (not in MVP)
+
+- Save and compare several flats (useful when you're searching for a flat)
+- Mietpreisbremse check for new leases (comparison rent + 10%, with the main exceptions)
+- Rent increase check against the cap on increases (*Kappungsgrenze*)
+- English UI (and possibly more languages)
+- Links to free advice from the city (Amt für Wohnen und Migration) and the Mieterverein
+- Support for the **Mietspiegel 2027**. Data collection starts January 2027, so the calculation must be data-driven (see §5).
+
+## 3. ⚠️ Open Questions — Check FIRST, before writing code
+
+- [ ] **Access to the Munich location map (Wohnlagenkarte).** This decides how good the UX can be.
+  - Is the Wohnlagenkarte or the street index for the Mietspiegel 2025 available as **open data**? Check <https://opendata.muenchen.de> and the Kommunalreferat's **GeodatenService München**.
+  - Does the official calculator use a public API or endpoint for the address → Wohnlage lookup? (Inspect it in the browser dev tools. The site needs JavaScript.) Is using it allowed?
+  - If neither works: email the **Sozialreferat / Amt für Wohnen und Migration, Fachbereich Mietberatung** (Franziskanerstr. 8, 81669 München) and ask about access or a licence.
+  - Fallback: users select their Wohnlage manually, with a link to the official map.
+- [ ] **Rights to reuse** the Mietspiegel tables, texts and map data in a (possibly commercial) app. Ask the city.
+- [ ] **Map out the official calculator completely.** Write down every step, input field, option, help text and validation rule. Cross-check against the **Mietspiegel 2025 brochure (PDF)** and the **"Statistik, Dokumentation und Analysen"** report, which explains the regression model.
+- [ ] **Legal framing.** Stay purely informational in Phase 1, to stay clear of the Rechtsdienstleistungsgesetz (RDG). Get legal advice before any "you are owed X" or letter-generator feature.
+
+## 4. Reference Images (my own content)
+
+I'll photograph or create the reference images myself. The code only has to provide **slots** for them.
+
+### Folder structure
+
+```
+assets/
+  reference/
+    windows/        # e.g. single glazing, double glazing, modern insulated glazing, approximate age
+    flooring/       # e.g. examples of good / basic / worn floors, parquet, laminate, PVC, tiles
+    bathroom/       # e.g. basic vs. upgraded bathroom, floor-level shower, second WC
+    kitchen/        # e.g. fitted kitchen vs. none
+    heating/        # e.g. central heating, single-room stoves, floor heating
+    building/       # e.g. building types, construction-age examples
+    balcony/
+    elevator/
+    _placeholder.png
+```
+
+The actual categories should follow the criteria from the official calculator (§3). The list above is only a first guess.
+
+### How it works in code
+
+- One manifest file (`assets/reference/manifest.json`) maps each criterion or option to 0–n images, each with a caption (DE/EN).
+- If a criterion has no images yet, the UI hides the gallery or shows `_placeholder.png`. **The app must work with zero images.**
+- Adding images means dropping files in a folder and editing the manifest, with no code changes.
+
+```json
+{
+  "windows.isolierverglasung": [
+    { "file": "windows/double_glazing_1990s.jpg", "caption_de": "Isolierverglasung, ca. 1990er", "caption_en": "Double glazing, approx. 1990s" }
+  ],
+  "flooring.hochwertig": [],
+  "flooring.einfach": []
+}
+```
+
+## 5. Technical Approach
+
+| Area | Choice |
+|---|---|
+| Framework | **Flutter** (Dart): one codebase for iOS and Android |
+| Calculation | Pure Dart package, no UI dependencies, fully unit-tested |
+| Mietspiegel data | Versioned JSON (`data/mietspiegel_2025.json`) with base tables, surcharges/deductions and limits. A new Mietspiegel means a new data file, not new code |
+| Wohnlage | Depends on §3: open-data geodata bundled offline or fetched, or manual selection |
+| Storage | Local only (no account, no backend) in Phase 1. Privacy by design |
+| Tests | Golden tests: the 30+ test flats from §2, compared with the official calculator |
+
+### Costs
+
+- Flutter itself: **free and open source**
+- Apple Developer Program: **99 USD/year** (needed to publish on the App Store)
+- Google Play developer account: **25 USD once**
+- iOS builds need **macOS/Xcode**. Without a Mac, a cloud CI with a free tier (e.g. Codemagic) can do it.
+
+## 6. Rough Timeline (side project)
+
+| Weeks | Milestone |
+|---|---|
+| 1 | Resolve §3: map access, rights, full mapping of the official calculator |
+| 2–3 | Calculation engine and JSON data model, golden tests passing |
+| 4–5 | Flutter UI: step-by-step questionnaire, result screen, image slots |
+| 6 | Wohnlage solution (lookup or manual), disclaimer, polish |
+| 7–8 | TestFlight / internal testing, store release |
+
+## 7. Why This Can Work
+
+- Clear, bounded scope: a known, published model.
+- Real demand: the Mietspiegel pages are among the city's most-used web content.
+- The reference images fix a real pain point that no existing tool addresses.
+- Solo-friendly: no backend, no accounts, one codebase.
+
+## 8. Risks
+
+| Risk | Mitigation |
+|---|---|
+| No access to Wohnlage data | Manual selection with a link to the official map |
+| Wrong results harm users | 1:1 golden tests, disclaimer, link to the official calculator |
+| Rights / legal issues | Ask the city early, stay informational, get legal advice before Phase 2 legal features |
+| Mietspiegel 2027 changes the model | Data-driven engine, versioned data files |

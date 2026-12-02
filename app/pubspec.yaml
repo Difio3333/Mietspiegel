@@ -1,0 +1,28 @@
+name: mietcheck
+description: "Mietcheck München: ortsübliche Vergleichsmiete nach dem Mietspiegel für München."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  mietspiegel_engine:
+    path: ../packages/mietspiegel_engine
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Copied from ../data by tool/sync_assets.dart; a test checks they match.
+    - assets/data/
+    # Reference images: add files in subfolders and list them in the manifest.
+    - assets/reference/

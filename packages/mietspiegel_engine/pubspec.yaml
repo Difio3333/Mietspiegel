@@ -1,0 +1,13 @@
+name: mietspiegel_engine
+description: >-
+  Pure-Dart calculation engine for the Munich Mietspiegel (ortsübliche
+  Vergleichsmiete). Data-driven: each Mietspiegel edition is a JSON file.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.4.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

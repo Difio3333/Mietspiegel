@@ -1,0 +1,10 @@
+# Signing keys and secrets
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+.env*
+
+# Local Claude Code settings
+.claude/settings.local.json
