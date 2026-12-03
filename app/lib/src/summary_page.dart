@@ -5,7 +5,7 @@ import 'answers.dart';
 import 'steps.dart';
 
 /// Every answer with its effect on the rent, like the "Details" printout of
-/// the official calculator.
+/// the official calculator. Tapping an answer pops with its step id.
 class SummaryPage extends StatelessWidget {
   const SummaryPage(
       {super.key, required this.result, required this.answers, required this.steps});
@@ -28,6 +28,8 @@ class SummaryPage extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Text(answers.data.title, style: Theme.of(context).textTheme.titleLarge),
+                const SizedBox(height: 4),
+                const Text('Tippen Sie auf eine Angabe, um sie zu ändern.'),
                 _header(context, 'Benutzereingaben'),
                 for (final s in steps)
                   if (!ownSectionSteps.contains(s.id))
@@ -36,7 +38,7 @@ class SummaryPage extends StatelessWidget {
                 _sum('sum-surcharges', 'Summe Zuschläge', r.surchargesCents),
                 _sum('sum-deductions', 'Summe Abschläge', -r.deductionsCents),
                 _header(context, 'Begründete Abweichungen'),
-                for (final line in linesOf('abweichungen')) _amounts(line),
+                _entry(context, 'abweichungen', null, linesOf('abweichungen')),
                 const Divider(),
                 _sum('sum-deviations', 'Summe der begründeten Abweichungen',
                     r.deviationsRequestedCents),
@@ -44,7 +46,7 @@ class SummaryPage extends StatelessWidget {
                   _sum('sum-deviations-applied', 'Auf die Spanne begrenzt',
                       r.deviationsAppliedCents),
                 _header(context, 'Betriebskosten'),
-                for (final line in linesOf('betriebskosten')) _amounts(line),
+                _entry(context, 'betriebskosten', null, linesOf('betriebskosten')),
               ]),
             ),
           ),
@@ -65,13 +67,16 @@ class SummaryPage extends StatelessWidget {
     );
   }
 
-  Widget _entry(BuildContext context, String id, String title, List<AnswerLine> lines) => Padding(
+  Widget _entry(BuildContext context, String id, String? title, List<AnswerLine> lines) => InkWell(
         key: ValueKey('summary-$id'),
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(title, style: Theme.of(context).textTheme.bodySmall),
-          for (final line in lines) _amounts(line),
-        ]),
+        onTap: () => Navigator.of(context).pop(id),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            if (title != null) Text(title, style: Theme.of(context).textTheme.bodySmall),
+            for (final line in lines) _amounts(line),
+          ]),
+        ),
       );
 
   Widget _amounts(AnswerLine line, {TextStyle? style}) {

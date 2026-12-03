@@ -22,6 +22,9 @@ class QuestionnairePage extends StatefulWidget {
 class _QuestionnairePageState extends State<QuestionnairePage> {
   late int index = widget.startAtResult ? widget.steps.length - 1 : 0;
 
+  /// Changing a single answer from the result: "next" leads back there.
+  bool editing = false;
+
   @override
   void initState() {
     super.initState();
@@ -44,7 +47,15 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
   void goTo(int i) => setState(() => index = i);
 
   Future<void> next() async {
-    if (index < steps.length - 1) {
+    if (editing) {
+      // The change may have removed another answer; ask for that first.
+      final open = furthestReachable;
+      if (open < steps.length) {
+        goTo(open);
+        return;
+      }
+      editing = false;
+    } else if (index < steps.length - 1) {
       goTo(index + 1);
       return;
     }
@@ -57,7 +68,10 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
       goTo(0);
     } else if (jumpTo != null) {
       final i = steps.indexWhere((s) => s.id == jumpTo);
-      if (i >= 0) goTo(i);
+      if (i >= 0) {
+        editing = true;
+        goTo(i);
+      }
     }
   }
 
@@ -122,7 +136,11 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                 FilledButton(
                   key: const ValueKey('next'),
                   onPressed: complete ? next : null,
-                  child: Text(index == steps.length - 1 ? 'Miete berechnen' : 'Weiter'),
+                  child: Text(editing && furthestReachable == steps.length
+                      ? 'Zum Ergebnis'
+                      : !editing && index == steps.length - 1
+                          ? 'Miete berechnen'
+                          : 'Weiter'),
                 ),
               ]),
             ),

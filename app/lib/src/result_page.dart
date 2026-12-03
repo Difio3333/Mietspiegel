@@ -172,9 +172,12 @@ class _Result extends StatelessWidget {
           key: const ValueKey('show-summary'),
           icon: const Icon(Icons.list_alt),
           label: const Text('Alle Angaben anzeigen'),
-          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-            builder: (_) => SummaryPage(result: r, answers: answers, steps: steps),
-          )),
+          onPressed: () async {
+            final step = await Navigator.of(context).push<String>(MaterialPageRoute(
+              builder: (_) => SummaryPage(result: r, answers: answers, steps: steps),
+            ));
+            if (step != null && context.mounted) Navigator.of(context).pop(step);
+          },
         ),
         const SizedBox(height: 8),
         OutlinedButton.icon(

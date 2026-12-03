@@ -1,12 +1,12 @@
 # Mietcheck München: project status
 
-As of 2026-12-02, app version 0.1.0+1. The pitch is in `sd.txt`.
+As of 2026-12-03, app version 0.1.0+1. The pitch is in `sd.txt`.
 
 ## Where it stands
 
 The app is free and without ads, and will stay so. Own code: PolyForm Noncommercial 1.0.0 (`LICENSE.md`); city content is excluded (`NOTICE.md`).
 
-The Phase 1 calculation and questionnaire work. The "30 test flats to the cent" criterion is met: the engine matches the official calculator on 32 flats. **Publishing is blocked** until the city answers the rights question. The app has not been confirmed on a real phone yet.
+The Phase 1 calculation and questionnaire work. The "30 test flats to the cent" criterion is met: the engine matches the official calculator on 32 flats. **The city has allowed publishing the app as is** (reply received 2026-12-03). It works on a real Android phone.
 
 | Part | State | Where |
 |---|---|---|
@@ -14,10 +14,10 @@ The Phase 1 calculation and questionnaire work. The "30 test flats to the cent" 
 | Mietspiegel 2025 data | Transcribed from the brochure | `data/mietspiegel_2025.json` |
 | Calculation engine | Done: 59 tests pass, analyzer clean | `packages/mietspiegel_engine/` |
 | Golden flats | 32 recorded from the official calculator, plus 2 blocked cases | `docs/golden_results_2025.json` |
-| Questionnaire, result and summary page | 18 steps, German: 7 tests pass, analyzer clean | `app/` |
+| Questionnaire, result and summary page | 18 steps, German, answers editable from the summary: 8 tests pass, analyzer clean | `app/` |
 | PDF save, reopen, edit | Done: 4 tests pass. Save/open dialogs not tried on a real device | `app/lib/src/pdf_document.dart` |
 | Reference images | Slots ready (43), all empty. Display not tested with real images | `app/assets/reference/manifest.json` |
-| Android | Release APKs built 2026-12-02 (with the summary page and PDFs), signed with the debug key | `app/build/app/outputs/flutter-apk/` |
+| Android | Release APK built 2026-12-02 (with the summary page and PDFs), signed with the debug key | `app/build/app/outputs/flutter-apk/` |
 | iOS | Project folder exists, never built | `app/ios/` |
 
 Tests and analyzers were last run on 2026-12-02. The app tests put 3 golden flats through the UI; the engine tests cover all 32. A manual walkthrough was also done in Chrome.
@@ -26,17 +26,19 @@ Tests and analyzers were last run on 2026-12-02. The app tests put 3 golden flat
 
 ### Before publishing
 
-- [ ] **Ask the city for permission** to reuse the tables and texts, and for access to the Wohnlage data or address search. Sent by email on 2026-12-02, waiting for a reply. Text and recipients are in `docs/email-stadt-muenchen.md`. The brochure reserves all rights.
-- [ ] **Test on a real Android phone:** install, complete a questionnaire, save and reopen a PDF, open the links, check large font sizes.
+- [x] **Permission from the city** to publish the app as is: received 2026-12-03 (request in `docs/email-stadt-muenchen.md`).
+- [ ] **File the city's reply** in `docs/`. Its conditions: the app must be **open source**; no specific source credit, the city's rights notice is enough (now in `NOTICE.md`). The Mietspiegel 2027 update is covered. The city can't provide Wohnlage data.
+- [ ] **Switch to an open-source license** (city condition). PolyForm Noncommercial is not open source. Then publish the code and fill in the link in the store description.
+- [x] **Phone test** (Android, 2026-12-03): everything works. Detailed feedback to follow.
 - [ ] **Review the German texts** in `app/lib/src/texts.dart` against the brochure. They are paraphrases.
 - [ ] **Check the app id** `de.mietcheck.mietcheck` (a placeholder) and the displayed name (`mietcheck`). The id can't be changed after a store release.
 - [ ] **Create a release signing key** and replace the debug one in `app/android/app/build.gradle*`. Back it up.
 - [ ] **iOS build and test:** needs a Mac or a cloud CI such as Codemagic.
-- [ ] **Store material:** privacy statement, icon, screenshots, developer accounts (Google 25 USD once, Apple 99 USD/year).
+- [ ] **Store material:** texts and privacy policy drafted in `store/` (placeholders to fill in). Still needed: icon, feature graphic, screenshots, developer accounts (Google 25 USD once, Apple 99 USD/year).
 
 ### Content
 
-- [ ] **Photograph the reference images** and add them to the manifest (steps in `app/README.md`). Then check the gallery with real images.
+- [ ] **Photograph the reference images** (postponed 2026-12-03) and add them to the manifest (steps in `app/README.md`). Then check the gallery with real images.
 
 ### Proposed improvements (not decided)
 
@@ -52,13 +54,12 @@ Tests and analyzers were last run on 2026-12-02. The app tests put 3 golden flat
 
 ### Housekeeping
 
-- [ ] **Set up a remote backup.** The project has been in a local git repository since 2026-12-02, but has no remote. Keep it private until the city answers (it contains the Mietspiegel tables).
+- [ ] **Set up a remote backup.** The project has been in a local git repository since 2026-12-02, but has no remote. Keep it private unless the city's reply allows publishing the tables with the code.
 
 ## Open decisions
 
-- **Wohnlage:** picked manually, with a link to the official map. This stays the plan unless the city grants access. Don't call the city's internal backend (`/api/backend-service/…`) without permission.
+- **Wohnlage:** picked manually, with a link to the official map. The city can't provide the data (2026-12-03), so this stays. Don't call the city's internal backend (`/api/backend-service/…`) without permission.
 - **Buildings from 2024 on:** the Mietspiegel has no class for them. The app explains this and stops.
-- **Rights answer is no:** what can still be published?
 
 ## Later phases (from `sd.txt`)
 
@@ -83,9 +84,10 @@ dart test
 flutter test
 flutter run
 dart run tool/sync_assets.dart              # after editing data/mietspiegel_2025.json
-flutter build apk --release --split-per-abi
+flutter build apk --release
 
-# in the project folder (PowerShell): sync data and build the APKs; add -Install for a USB phone
+# in the project folder: sync data, build the APK and open its folder; add -Install for a USB phone.
+# Or double-click build_apk.cmd.
 .\build_apk.ps1
 ```
 

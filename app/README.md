@@ -18,7 +18,7 @@ flutter test           # widget tests, including 3 golden flats driven through t
 | `lib/src/answers.dart` | The answer state. Clears answers that stop applying when the build year or the kitchen basics change. |
 | `lib/src/texts.dart` | German labels and help texts (paraphrased from the brochure), plus links. |
 | `lib/src/result_page.dart` | The result, the range, deviations and the line-by-line breakdown. Validation issues link back to their step. |
-| `lib/src/summary_page.dart` | Every answer with its €/m² and €/month, opened from the result page. Each step supplies its own lines (`StepDef.answer`). |
+| `lib/src/summary_page.dart` | Every answer with its €/m² and €/month, opened from the result page. Tapping an answer opens its step, and "Zum Ergebnis" leads back. Each step supplies its own lines (`StepDef.answer`). |
 | `lib/src/pdf_document.dart` | Builds the PDF and reads the answers back. They are stored as JSON in the PDF's Keywords field; the visible pages are never parsed. |
 | `lib/src/pdf_files.dart` | Save and open dialogs (`file_picker`). |
 | `lib/src/widgets/reference_gallery.dart` | Reference-image slots, driven by `assets/reference/manifest.json`. |

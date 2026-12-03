@@ -247,6 +247,59 @@ void main() {
     expect(find.text('8,17'), findsOneWidget);
   });
 
+  testWidgets('tapping a summary row edits that answer and returns to the result',
+      (tester) async {
+    await startApp(tester);
+    await answerAll(tester, area: '80,3', steps: [
+      ['period-0'],
+      ['opt-gut'],
+      ['opt-none'],
+      ['opt-guter_altbau'],
+      ['no-unvollstaendige_beheizung'],
+      ['no-fussbodenheizung'],
+      ['opt-none'],
+      ['yes-offene_kueche'],
+      ['no-kuechengrundausstattung'],
+      [],
+      ['opt-guter_boden'],
+      ['no-modernisierter_boden'],
+      ['yes-terrasse_balkon'],
+      ['no-besondere_ausstattung'],
+      ['no-modernisierte_fenster'],
+      [],
+      ['net-rent'],
+    ]);
+    expect(find.text('14,25 €/m²'), findsOneWidget);
+
+    // One answer: straight back to the result, 1,37 €/m² lower.
+    await openSummary(tester);
+    await tapKey(tester, 'summary-fussboden');
+    expect(find.text('Zum Ergebnis'), findsOneWidget);
+    await step(tester, ['opt-weder_noch']);
+    expect(find.text('12,88 €/m²'), findsOneWidget);
+
+    // A new build year rules out the Altbau type: that is asked again first.
+    await openSummary(tester);
+    await tapKey(tester, 'summary-baujahr');
+    await tapKey(tester, 'period-5');
+    expect(find.text('Zum Ergebnis'), findsNothing);
+    await next(tester);
+    expect(find.textContaining('Haustyp'), findsWidgets);
+    await tapKey(tester, 'opt-anderer_haustyp');
+    expect(find.text('Zum Ergebnis'), findsOneWidget);
+    await next(tester);
+    expect(find.byKey(const ValueKey('result-per-m2')), findsOneWidget);
+
+    // The sections below the table can be tapped too.
+    await openSummary(tester);
+    await tapKey(tester, 'summary-betriebskosten');
+    expect(find.byKey(const ValueKey('net-rent')), findsOneWidget);
+    await next(tester);
+    await openSummary(tester);
+    await tapKey(tester, 'summary-abweichungen');
+    expect(find.byKey(const ValueKey('dev-zusatz')), findsOneWidget);
+  });
+
   testWidgets('build-year rules disable options and skip steps', (tester) async {
     await startApp(tester);
     expect(tester.widget<FilledButton>(find.byKey(const ValueKey('next'))).onPressed, isNull,

@@ -1,0 +1,1 @@
+Erste Version: Berechnung der ortsüblichen Vergleichsmiete nach dem Mietspiegel für München 2025, Übersicht aller Angaben, Speichern und Öffnen als PDF.
