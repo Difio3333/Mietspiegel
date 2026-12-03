@@ -30,4 +30,4 @@ GUT ZU WISSEN
 HINWEIS
 Mietcheck ist keine App der Landeshauptstadt München. Die Daten des Mietspiegels werden mit Genehmigung der Stadt verwendet; alle Rechte daran liegen bei der Landeshauptstadt München. Die Ergebnisse dienen nur zur Information und sind nicht rechtsverbindlich. Die offizielle Berechnung finden Sie unter mietspiegel-muenchen.de. Bei Fragen zu Ihrer Miete hilft die Mietberatung der Stadt München.
 
-Mietcheck ist Open Source: [LINK ZUM QUELLCODE]
+Der Quellcode von Mietcheck ist öffentlich einsehbar: [LINK ZUM QUELLCODE]

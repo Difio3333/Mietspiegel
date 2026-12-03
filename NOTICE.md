@@ -11,14 +11,23 @@ Mietcheck München is free of charge, shows no ads, and will stay that way.
 
 `LICENSE.md` (PolyForm Noncommercial 1.0.0) covers the original work in this project: the program code, the author's own documentation and the author's own reference images.
 
-## What it does not cover
+## What belongs to the Landeshauptstadt München
 
-The license grants no rights in the following. All rights in them, so far as they exist, remain with the Landeshauptstadt München:
+The license grants no rights in the following content of the Mietspiegel für München. All rights in it, so far as they exist, remain with the Landeshauptstadt München.
 
-- the tables and values of the Mietspiegel für München (`data/`, `app/assets/data/`, and wherever they are reproduced in tests or documentation)
-- labels, definitions and other texts taken or paraphrased from the Mietspiegel brochure or the official calculator (for example in `app/lib/src/texts.dart` and `app/lib/src/steps.dart`)
-- results recorded from the official calculator (in `docs/` and the test files)
-- the Wohnlagenkarte
+| File | City content in it |
+|---|---|
+| `data/mietspiegel_2025.json` | Entirely: all tables and values (base prices, surcharges and deductions, operating costs, ranges, justified deviations) and their labels |
+| `app/assets/data/mietspiegel_2025.json` | Entirely: an exact copy of the file above |
+| `app/lib/src/texts.dart` | The option labels and explanations, taken or paraphrased from the brochure and the official calculator. The links point to the city's websites. |
+| `app/lib/src/steps.dart` | The questions and help texts, paraphrased from the brochure's definitions. The program code is not city content. |
+| `docs/phase0-findings.md` | The calculation model, eligibility rules and quotes, taken from the brochure and the official calculator |
+| `docs/golden_results_2025.json`, `docs/golden-checklist-filled.md`, `packages/mietspiegel_engine/test/golden/flats_2025.json` | The results recorded from the official calculator |
+| `app/test/*.dart`, `packages/mietspiegel_engine/test/*.dart` | Expected results and table values used in the tests |
+
+The Wohnlagenkarte is not part of this project; the app only links to it.
+
+Everything else is the author's own work and is covered by `LICENSE.md`: the program code (including the calculation engine), the remaining documentation, the store texts and the test-flat inputs (`flats_2025.pending.json`, `docs/golden-checklist.md`).
 
 The Landeshauptstadt München allowed this content to be used in Mietcheck (reply of 2026-12-03). Its rights notice reads:
 

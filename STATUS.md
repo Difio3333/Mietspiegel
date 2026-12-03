@@ -28,7 +28,7 @@ Tests and analyzers were last run on 2026-12-02. The app tests put 3 golden flat
 
 - [x] **Permission from the city** to publish the app as is: received 2026-12-03 (request in `docs/email-stadt-muenchen.md`).
 - [ ] **File the city's reply** in `docs/`. Its conditions: the app must be **open source**; no specific source credit, the city's rights notice is enough (now in `NOTICE.md`). The Mietspiegel 2027 update is covered. The city can't provide Wohnlage data.
-- [ ] **Switch to an open-source license** (city condition). PolyForm Noncommercial is not open source. Then publish the code and fill in the link in the store description.
+- [ ] **Confirm the license with the city.** They asked for open source; PolyForm Noncommercial is kept by choice (2026-12-03) but is not open source by the usual definition, since it forbids commercial use. The email to the city named PolyForm, so they may accept it; get a short written confirmation. Then publish the code and fill in the link in the store description.
 - [x] **Phone test** (Android, 2026-12-03): everything works. Detailed feedback to follow.
 - [ ] **Review the German texts** in `app/lib/src/texts.dart` against the brochure. They are paraphrases.
 - [ ] **Check the app id** `de.mietcheck.mietcheck` (a placeholder) and the displayed name (`mietcheck`). The id can't be changed after a store release.
