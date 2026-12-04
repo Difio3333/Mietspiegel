@@ -5,7 +5,7 @@ Required Notice: The license does not cover Mietspiegel content, whose rights re
 
 ## Free and without ads
 
-Mietcheck München is free of charge, shows no ads, and will stay that way.
+Mietspiegel Check München is free of charge, shows no ads, and will stay that way.
 
 ## What the license covers
 
@@ -29,7 +29,7 @@ The Wohnlagenkarte is not part of this project; the app only links to it.
 
 Everything else is the author's own work and is covered by `LICENSE.md`: the program code (including the calculation engine), the remaining documentation, the store texts and the test-flat inputs (`flats_2025.pending.json`, `docs/golden-checklist.md`).
 
-The Landeshauptstadt München allowed this content to be used in Mietcheck (reply of 2026-12-03). Its rights notice reads:
+The Landeshauptstadt München allowed this content to be used in Mietspiegel Check (reply of 2026-12-03). Its rights notice reads:
 
 > Vervielfältigungen jeder Art, sowie Verkauf und alle sonstigen Rechte am Mietspiegel, der Dokumentation zum Mietspiegel und der Veröffentlichung im Internet bleiben der Landeshauptstadt München vorbehalten.
 

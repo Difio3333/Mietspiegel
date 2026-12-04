@@ -1,4 +1,4 @@
-# Datenschutzerklärung für die App „Mietcheck München“
+# Datenschutzerklärung für die App „Mietspiegel Check München“
 
 Stand: [DATUM DER VERÖFFENTLICHUNG]
 
@@ -10,7 +10,7 @@ E-Mail: [KONTAKT-E-MAIL]
 
 ## Kurz gesagt
 
-Mietcheck erhebt, speichert und übermittelt keine personenbezogenen Daten. Die App hat keine Berechtigung für den Internetzugriff, enthält keine Werbung, keine Analyse- oder Tracking-Werkzeuge und kein Benutzerkonto.
+Mietspiegel Check erhebt, speichert und übermittelt keine personenbezogenen Daten. Die App hat keine Berechtigung für den Internetzugriff, enthält keine Werbung, keine Analyse- oder Tracking-Werkzeuge und kein Benutzerkonto.
 
 ## Ihre Eingaben
 

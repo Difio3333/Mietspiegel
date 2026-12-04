@@ -1,4 +1,4 @@
-# Mietcheck München: project status
+# Mietspiegel Check München: project status
 
 As of 2026-12-03, app version 0.1.0+1. The pitch is in `sd.txt`.
 
@@ -31,10 +31,11 @@ Tests and analyzers were last run on 2026-12-02. The app tests put 3 golden flat
 - [ ] **Confirm the license with the city.** They asked for open source; PolyForm Noncommercial is kept by choice (2026-12-03) but is not open source by the usual definition, since it forbids commercial use. The email to the city named PolyForm, so they may accept it; get a short written confirmation. Then publish the code and fill in the link in the store description.
 - [x] **Phone test** (Android, 2026-12-03): everything works. Detailed feedback to follow.
 - [ ] **Review the German texts** in `app/lib/src/texts.dart` against the brochure. They are paraphrases.
-- [ ] **Check the app id** `de.mietcheck.mietcheck` (a placeholder) and the displayed name (`mietcheck`). The id can't be changed after a store release.
-- [ ] **Create a release signing key** and replace the debug one in `app/android/app/build.gradle*`. Back it up.
+- [x] **App id and name** (2026-12-04): `pt.lottiscry.mietcheck`, "Mietspiegel Check München". The id is fixed after the first upload; the name can change later.
+- [x] **App icon** (2026-12-04): house with check mark, drawn by `app/tool/make_icon.py`; Play icon in `store/android/de-DE/images/icon.png`.
+- [ ] **Create the upload key**: Gradle is ready, follow `docs/release-signing.md` (keytool, `key.properties`, backup). Then `build_aab.cmd` builds the bundle for Play.
 - [ ] **iOS build and test:** needs a Mac or a cloud CI such as Codemagic.
-- [ ] **Store material:** texts and privacy policy drafted in `store/` (placeholders to fill in). Still needed: icon, feature graphic, screenshots, developer accounts (Google 25 USD once, Apple 99 USD/year).
+- [ ] **Store material:** texts and privacy policy drafted in `store/` (placeholders to fill in). Still needed: feature graphic, screenshots, developer accounts (Google 25 USD once, Apple 99 USD/year).
 
 ### Content
 
@@ -89,6 +90,8 @@ flutter build apk --release
 # in the project folder: sync data, build the APK and open its folder; add -Install for a USB phone.
 # Or double-click build_apk.cmd.
 .\build_apk.ps1
+# The bundle for Google Play (needs the upload key); or double-click build_aab.cmd.
+.\build_apk.ps1 -Bundle
 ```
 
 More detail: `packages/mietspiegel_engine/README.md`, `app/README.md`.

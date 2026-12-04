@@ -27,8 +27,8 @@ Future<Uint8List> buildPdf({
 }) {
   final r = result;
   final doc = pw.Document(
-    title: 'Mietcheck München',
-    creator: 'Mietcheck',
+    title: 'Mietspiegel Check München',
+    creator: 'Mietspiegel Check',
     keywords: '$_marker${base64Url.encode(utf8.encode(jsonEncode(answers.toJson())))}',
     theme: pw.ThemeData.withFont(base: pw.Font.ttf(regularFont), bold: pw.Font.ttf(boldFont)),
   );
@@ -94,7 +94,7 @@ Future<Uint8List> buildPdf({
     header: (context) => pw.Row(
       mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
       children: [
-        pw.Text('Mietcheck München', style: const pw.TextStyle(fontSize: 9)),
+        pw.Text('Mietspiegel Check München', style: const pw.TextStyle(fontSize: 9)),
         pw.Text('Seite ${context.pageNumber} von ${context.pagesCount}   $date',
             style: const pw.TextStyle(fontSize: 9)),
       ],
@@ -140,7 +140,7 @@ Future<Uint8List> buildPdf({
       pw.SizedBox(height: 12),
       pw.Text(
           '$disclaimer Dies ist kein Dokument der Landeshauptstadt München. '
-          'Diese Datei kann in der App Mietcheck wieder geöffnet und bearbeitet werden.',
+          'Diese Datei kann in der App Mietspiegel Check wieder geöffnet und bearbeitet werden.',
           style: const pw.TextStyle(fontSize: 8)),
     ],
   ));
@@ -151,6 +151,6 @@ Future<Uint8List> buildPdf({
 /// Throws a [FormatException] for any other file.
 Object? readAnswers(Uint8List bytes) {
   final match = RegExp('$_marker([A-Za-z0-9_=-]+)').firstMatch(latin1.decode(bytes));
-  if (match == null) throw const FormatException('No Mietcheck answers in this file');
+  if (match == null) throw const FormatException('No Mietspiegel Check answers in this file');
   return jsonDecode(utf8.decode(base64Url.decode(match[1]!)));
 }

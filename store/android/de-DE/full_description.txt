@@ -1,4 +1,4 @@
-Wie hoch ist die ortsübliche Vergleichsmiete für Ihre Wohnung? Mietcheck München führt Sie Schritt für Schritt durch die Berechnung nach dem Mietspiegel für München 2025.
+Wie hoch ist die ortsübliche Vergleichsmiete für Ihre Wohnung? Mietspiegel Check München führt Sie Schritt für Schritt durch die Berechnung nach dem Mietspiegel für München 2025.
 
 Kostenlos, ohne Werbung, ohne Anmeldung, und das bleibt so.
 
@@ -14,10 +14,10 @@ DAS ERGEBNIS
 • Eine Übersicht aller Angaben mit den einzelnen Zu- und Abschlägen. Tippen Sie auf eine Angabe, um sie zu ändern.
 
 ALS PDF SPEICHERN
-Speichern Sie die Berechnung als PDF, zum Beispiel für Ihre Unterlagen. Mietcheck kann seine PDFs wieder öffnen: Angaben ändern und als neues PDF speichern.
+Speichern Sie die Berechnung als PDF, zum Beispiel für Ihre Unterlagen. Mietspiegel Check kann seine PDFs wieder öffnen: Angaben ändern und als neues PDF speichern.
 
 IHRE DATEN BLEIBEN BEI IHNEN
-Mietcheck braucht keine Internetverbindung und sendet keine Daten. Ihre Angaben bleiben auf Ihrem Gerät.
+Mietspiegel Check braucht keine Internetverbindung und sendet keine Daten. Ihre Angaben bleiben auf Ihrem Gerät.
 
 GEPRÜFT
 Die Berechnung wurde an 32 Beispielwohnungen mit dem offiziellen Online-Rechner der Stadt München verglichen. Die Ergebnisse stimmen auf den Cent überein.
@@ -28,6 +28,6 @@ GUT ZU WISSEN
 • Sobald der Mietspiegel 2027 erscheint, wird die App aktualisiert.
 
 HINWEIS
-Mietcheck ist keine App der Landeshauptstadt München. Die Daten des Mietspiegels werden mit Genehmigung der Stadt verwendet; alle Rechte daran liegen bei der Landeshauptstadt München. Die Ergebnisse dienen nur zur Information und sind nicht rechtsverbindlich. Die offizielle Berechnung finden Sie unter mietspiegel-muenchen.de. Bei Fragen zu Ihrer Miete hilft die Mietberatung der Stadt München.
+Mietspiegel Check ist keine App der Landeshauptstadt München. Die Daten des Mietspiegels werden mit Genehmigung der Stadt verwendet; alle Rechte daran liegen bei der Landeshauptstadt München. Die Ergebnisse dienen nur zur Information und sind nicht rechtsverbindlich. Die offizielle Berechnung finden Sie unter mietspiegel-muenchen.de. Bei Fragen zu Ihrer Miete hilft die Mietberatung der Stadt München.
 
-Der Quellcode von Mietcheck ist öffentlich einsehbar: [LINK ZUM QUELLCODE]
+Der Quellcode von Mietspiegel Check ist öffentlich einsehbar: [LINK ZUM QUELLCODE]

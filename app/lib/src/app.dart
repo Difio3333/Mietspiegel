@@ -32,7 +32,7 @@ class MietcheckApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Mietcheck München',
+        title: 'Mietspiegel Check München',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(colorSchemeSeed: const Color(0xFF005A9F), useMaterial3: true),
         darkTheme: ThemeData(
@@ -90,7 +90,7 @@ class _LoadedState extends State<_Loaded> {
       if (opened && mounted) _openQuestionnaire(startAtResult: true);
     } on FormatException {
       messenger.showSnackBar(const SnackBar(
-          content: Text('Diese Datei wurde nicht mit dieser Version von Mietcheck erstellt '
+          content: Text('Diese Datei wurde nicht mit dieser Version von Mietspiegel Check erstellt '
               'oder ist beschädigt.')));
     } catch (_) {
       messenger.showSnackBar(
@@ -125,7 +125,7 @@ class _StartPage extends StatelessWidget {
             constraints: const BoxConstraints(maxWidth: 640),
             child: ListView(padding: const EdgeInsets.all(24), children: [
               const SizedBox(height: 24),
-              Text('Mietcheck München', style: text.headlineMedium),
+              Text('Mietspiegel Check München', style: text.headlineMedium),
               const SizedBox(height: 4),
               Text('Ortsübliche Vergleichsmiete nach dem $title', style: text.titleMedium),
               const SizedBox(height: 24),

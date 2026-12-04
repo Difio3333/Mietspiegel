@@ -1,4 +1,4 @@
-package de.mietcheck.mietcheck
+package pt.lottiscry.mietcheck
 
 import io.flutter.embedding.android.FlutterActivity
 

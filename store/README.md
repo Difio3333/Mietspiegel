@@ -12,7 +12,7 @@ Placeholders in `[BRACKETS]` must be filled in before publishing.
 | Release notes, version code 1 | `android/de-DE/changelogs/1.txt` | 500 characters |
 | Privacy policy | `datenschutz.md`, hosted at a public URL | |
 
-The app name is a working title until the final name is decided. If it changes, also change it in the full description, `datenschutz.md` and the app itself.
+The app name can be changed later (in the app and in the listing); the app ID `pt.lottiscry.mietcheck` cannot. If the name changes, also change it in the full description, `datenschutz.md` and the app itself.
 
 ## Before publishing
 

@@ -203,7 +203,7 @@ void main() {
     await tester.ensureVisible(open);
     await tester.tap(open);
     await tester.pumpAndSettle();
-    expect(find.textContaining('nicht mit dieser Version von Mietcheck'), findsOneWidget);
+    expect(find.textContaining('nicht mit dieser Version von Mietspiegel Check'), findsOneWidget);
     expect(find.byKey(const ValueKey('start')), findsOneWidget);
   });
 }
