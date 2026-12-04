@@ -1,0 +1,1 @@
+Vergleichsmiete,Miete,Mieterhöhung,Kaltmiete,Wohnlage,Wohnung,Mieter,Vermieter,Rechner

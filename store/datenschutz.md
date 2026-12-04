@@ -10,7 +10,7 @@ E-Mail: [KONTAKT-E-MAIL]
 
 ## Kurz gesagt
 
-Mietspiegel Check erhebt, speichert und übermittelt keine personenbezogenen Daten. Die App hat keine Berechtigung für den Internetzugriff, enthält keine Werbung, keine Analyse- oder Tracking-Werkzeuge und kein Benutzerkonto.
+Mietspiegel Check erhebt, speichert und übermittelt keine personenbezogenen Daten. Die App stellt keine Internetverbindung her, enthält keine Werbung, keine Analyse- oder Tracking-Werkzeuge und kein Benutzerkonto.
 
 ## Ihre Eingaben
 

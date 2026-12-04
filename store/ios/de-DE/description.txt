@@ -1,0 +1,33 @@
+Wie hoch ist die ortsübliche Vergleichsmiete für Ihre Wohnung? Mietspiegel Check München führt Sie Schritt für Schritt durch die Berechnung nach dem Mietspiegel für München 2025.
+
+Kostenlos, ohne Werbung, ohne Anmeldung, und das bleibt so.
+
+SO FUNKTIONIERT ES
+• 18 kurze Fragen zu Wohnfläche, Baujahr, Wohnlage und Ausstattung, in derselben Reihenfolge wie der offizielle Online-Rechner der Stadt München
+• Zu jeder Frage eine Erklärung, was genau gemeint ist
+• Antworten, die für das Baujahr Ihrer Wohnung nicht in Frage kommen, werden ausgeblendet oder erklärt
+
+DAS ERGEBNIS
+• Durchschnittliche ortsübliche Miete pro m² und pro Monat
+• Die Spanne mit Unter- und Obergrenze
+• Begründete Abweichungen und Betriebskosten bei einer Inklusivmiete
+• Eine Übersicht aller Angaben mit den einzelnen Zu- und Abschlägen. Tippen Sie auf eine Angabe, um sie zu ändern.
+
+ALS PDF SPEICHERN
+Speichern Sie die Berechnung als PDF, zum Beispiel für Ihre Unterlagen. Mietspiegel Check kann seine PDFs wieder öffnen: Angaben ändern und als neues PDF speichern.
+
+IHRE DATEN BLEIBEN BEI IHNEN
+Mietspiegel Check braucht keine Internetverbindung und sendet keine Daten. Ihre Angaben bleiben auf Ihrem Gerät.
+
+GEPRÜFT
+Die Berechnung wurde an 32 Beispielwohnungen mit dem offiziellen Online-Rechner der Stadt München verglichen. Die Ergebnisse stimmen auf den Cent überein.
+
+GUT ZU WISSEN
+• Die Wohnlage wählen Sie selbst aus. Ein Link führt zur offiziellen Wohnlagenkarte, in der Sie Ihre Adresse nachschlagen können.
+• Der Mietspiegel gilt für Wohnungen von 20 bis 160 m² in Gebäuden, die bis 2023 fertiggestellt wurden.
+• Sobald der Mietspiegel 2027 erscheint, wird die App aktualisiert.
+
+HINWEIS
+Mietspiegel Check ist keine App der Landeshauptstadt München. Die Daten des Mietspiegels werden mit Genehmigung der Stadt verwendet; alle Rechte daran liegen bei der Landeshauptstadt München. Die Ergebnisse dienen nur zur Information und sind nicht rechtsverbindlich. Die offizielle Berechnung finden Sie unter mietspiegel-muenchen.de. Bei Fragen zu Ihrer Miete hilft die Mietberatung der Stadt München.
+
+Der Quellcode von Mietspiegel Check ist öffentlich einsehbar: [LINK ZUM QUELLCODE]

@@ -34,8 +34,8 @@ Tests and analyzers were last run on 2026-12-04 (Mac, Flutter 3.50.1): 59 engine
 - [x] **App id and name** (2026-12-04): `pt.lottiscry.mietcheck`, "Mietspiegel Check München". The id is fixed after the first upload; the name can change later.
 - [x] **App icon** (2026-12-04): house with check mark, drawn by `app/tool/make_icon.py`; Play icon in `store/android/de-DE/images/icon.png`.
 - [ ] **Create the upload key**: Gradle is ready, follow `docs/release-signing.md` (keytool, `key.properties`, backup). Then `build_aab.cmd` builds the bundle for Play.
-- [ ] **iOS build and test:** simulator build works (2026-12-04). Still to do: walk through the questionnaire and the PDF save/open dialogs in the simulator, set the signing team in Xcode, run on a real iPhone/iPad, then archive for TestFlight (needs the Apple account).
-- [ ] **Store material:** texts, icon, feature graphic and the privacy page (`store/datenschutz.html`, for the website) are in `store/`. Google developer account created 2026-12-04. Still needed: screenshots, the privacy policy online; Apple account (99 USD/year) for iOS.
+- [ ] **iOS build and test:** simulator build works (2026-12-04). Still to do: walk through the questionnaire and the PDF save/open dialogs in the simulator, run on a real iPhone/iPad. Signing team `NTBBH7Q8KM` is set and `flutter build ipa` builds a signed App Store IPA (2026-12-04). Next: App Store Connect record, upload, TestFlight; forms and texts in `store/README.md` and `store/ios/de-DE/`.
+- [ ] **Store material:** texts, icon, feature graphic and the privacy page (`store/datenschutz.html`, for the website) are in `store/`. Google developer account created 2026-12-04. Still needed: screenshots, the privacy policy online; iOS screenshots (iPhone 6.9", iPad 13"), support URL. Apple developer account: available (2026-12-04).
 
 ### Content
 
