@@ -19,7 +19,7 @@ The app name can be changed later (in the app and in the listing); the app ID `p
 - **Privacy policy URL:** Play needs a public web address. For example, put `datenschutz.md` on GitHub Pages once the code is public.
 - **Source code link:** fill in `[LINK ZUM QUELLCODE]` in the full description.
 - **Contact email:** shown publicly in the listing. A separate address is better than a personal one.
-- **Graphics:** an app icon (512 × 512 px), a feature graphic (1024 × 500 px) and at least 2 phone screenshots.
+- **Graphics:** the app icon (`android/de-DE/images/icon.png`, 512 × 512 px, from `app/tool/make_icon.py`) and the feature graphic (`android/de-DE/images/featureGraphic.png`, 1024 × 500 px, from `app/tool/make_feature_graphic.py`) are done. Still needed: at least 2 phone screenshots.
 
 ## Answers for the Play Console forms
 

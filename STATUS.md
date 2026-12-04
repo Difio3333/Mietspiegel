@@ -35,7 +35,7 @@ Tests and analyzers were last run on 2026-12-02. The app tests put 3 golden flat
 - [x] **App icon** (2026-12-04): house with check mark, drawn by `app/tool/make_icon.py`; Play icon in `store/android/de-DE/images/icon.png`.
 - [ ] **Create the upload key**: Gradle is ready, follow `docs/release-signing.md` (keytool, `key.properties`, backup). Then `build_aab.cmd` builds the bundle for Play.
 - [ ] **iOS build and test:** needs a Mac or a cloud CI such as Codemagic.
-- [ ] **Store material:** texts and privacy policy drafted in `store/` (placeholders to fill in). Still needed: feature graphic, screenshots, developer accounts (Google 25 USD once, Apple 99 USD/year).
+- [ ] **Store material:** texts, icon, feature graphic and the privacy page (`store/datenschutz.html`, for the website) are in `store/`. Google developer account created 2026-12-04. Still needed: screenshots, the privacy policy online; Apple account (99 USD/year) for iOS.
 
 ### Content
 
