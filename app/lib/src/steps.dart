@@ -500,25 +500,23 @@ class _DeviationFields extends StatelessWidget {
   Widget build(BuildContext context) {
     final a = answers;
     final issues = MietspiegelCalculator(data).validate(a.toFlatInput());
+    final helpStyle = Theme.of(context)
+        .textTheme
+        .bodySmall
+        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
     return Column(children: [
       for (final d in data.deviations)
         if (d.requires == null || d.requires!.isSatisfied(periodId: a.periodId))
+          // No top padding: the first field sits right under the help box.
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: TextFormField(
+            padding: const EdgeInsets.only(bottom: 20),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            TextFormField(
               key: ValueKey('dev-${d.id}'),
               initialValue: a.deviationText[d.id] ?? '',
               keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
               decoration: InputDecoration(
                 labelText: d.labelDe,
-                helperText: [
-                  deviationHelp[d.id],
-                  if (d.maxCents != null)
-                    d.maxCents! < 0
-                        ? 'Von ${formatCents(d.maxCents!)} bis 0,00 €/m²'
-                        : 'Von 0,00 bis ${formatCents(d.maxCents!)} €/m²',
-                ].whereType<String>().join('\n'),
-                helperMaxLines: 4,
                 suffixText: '€/m²',
                 errorText: a.invalidDeviationIds.contains(d.id)
                     ? 'Bitte eine Zahl eingeben, z. B. 0,50'
@@ -533,6 +531,22 @@ class _DeviationFields extends StatelessWidget {
               ),
               onChanged: (v) => a.update(() => a.deviationText[d.id] = v),
             ),
+            // Below the field rather than its helperText, so the text spans
+            // the field's full width instead of being indented.
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                [
+                  deviationHelp[d.id],
+                  if (d.maxCents != null)
+                    d.maxCents! < 0
+                        ? 'Von ${formatCents(d.maxCents!)} bis 0,00 €/m²'
+                        : 'Von 0,00 bis ${formatCents(d.maxCents!)} €/m²',
+                ].whereType<String>().join('\n'),
+                style: helpStyle,
+              ),
+            ),
+            ]),
           ),
     ]);
   }

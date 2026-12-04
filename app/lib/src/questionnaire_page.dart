@@ -64,8 +64,9 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     ));
     if (!mounted) return;
     if (jumpTo == ResultPage.restart) {
+      // Back to the start page, which also offers opening a saved PDF.
       a.reset();
-      goTo(0);
+      Navigator.of(context).pop();
     } else if (jumpTo != null) {
       final i = steps.indexWhere((s) => s.id == jumpTo);
       if (i >= 0) {

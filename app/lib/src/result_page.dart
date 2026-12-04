@@ -11,7 +11,7 @@ import 'texts.dart';
 class ResultPage extends StatelessWidget {
   const ResultPage({super.key, required this.answers, required this.steps});
 
-  /// Popped value that asks the questionnaire to start over.
+  /// Popped value: clear the answers and go back to the start page.
   static const restart = '__restart__';
 
   final Answers answers;
@@ -214,7 +214,7 @@ class _Result extends StatelessWidget {
             FilledButton(
               key: const ValueKey('restart'),
               onPressed: () => Navigator.of(context).pop(ResultPage.restart),
-              child: const Text('Neue Berechnung'),
+              child: const Text('Zurück zum Start'),
             ),
           ],
         ),

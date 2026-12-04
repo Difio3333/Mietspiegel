@@ -153,6 +153,18 @@ void main() {
     expect(find.descendant(of: withDev, matching: find.text('15,76 €/m²')), findsOneWidget);
     expect(find.descendant(of: withDev, matching: find.text('1.103,20 €')), findsOneWidget);
     expect(find.textContaining('begrenzt'), findsOneWidget);
+
+    // "Zurück zum Start" clears the answers and shows the start page again.
+    final restart = find.byKey(const ValueKey('restart'));
+    await tester.scrollUntilVisible(restart, 200, scrollable: find.byType(Scrollable).last);
+    await tester.tap(restart);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('open-pdf')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('start')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Schritt 1 von'), findsOneWidget);
+    expect(find.byKey(const ValueKey('next')).evaluate().single.widget,
+        isA<FilledButton>().having((b) => b.onPressed, 'onPressed', isNull));
   });
 
   Future<void> openSummary(WidgetTester tester) async {

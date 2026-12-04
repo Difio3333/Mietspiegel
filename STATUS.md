@@ -1,6 +1,6 @@
 # Mietspiegel Check München: project status
 
-As of 2026-12-03, app version 0.1.0+1. The pitch is in `sd.txt`.
+As of 2026-12-04, app version 0.1.0+1. The pitch is in `sd.txt`.
 
 ## Where it stands
 
@@ -18,9 +18,9 @@ The Phase 1 calculation and questionnaire work. The "30 test flats to the cent" 
 | PDF save, reopen, edit | Done: 4 tests pass. Save/open dialogs not tried on a real device | `app/lib/src/pdf_document.dart` |
 | Reference images | Slots ready (43), all empty. Display not tested with real images | `app/assets/reference/manifest.json` |
 | Android | Release APK built 2026-12-02 (with the summary page and PDFs), signed with the debug key | `app/build/app/outputs/flutter-apk/` |
-| iOS | Project folder exists, never built | `app/ios/` |
+| iOS | Debug build runs in the iOS simulator (2026-12-04, Mac, Xcode 26.5). Never run on a real device; no signing team set | `app/ios/` |
 
-Tests and analyzers were last run on 2026-12-02. The app tests put 3 golden flats through the UI; the engine tests cover all 32. A manual walkthrough was also done in Chrome.
+Tests and analyzers were last run on 2026-12-04 (Mac, Flutter 3.50.1): 59 engine tests, 12 app tests, analyzer clean. The app tests put 3 golden flats through the UI; the engine tests cover all 32. A manual walkthrough was also done in Chrome.
 
 ## To do
 
@@ -34,7 +34,7 @@ Tests and analyzers were last run on 2026-12-02. The app tests put 3 golden flat
 - [x] **App id and name** (2026-12-04): `pt.lottiscry.mietcheck`, "Mietspiegel Check München". The id is fixed after the first upload; the name can change later.
 - [x] **App icon** (2026-12-04): house with check mark, drawn by `app/tool/make_icon.py`; Play icon in `store/android/de-DE/images/icon.png`.
 - [ ] **Create the upload key**: Gradle is ready, follow `docs/release-signing.md` (keytool, `key.properties`, backup). Then `build_aab.cmd` builds the bundle for Play.
-- [ ] **iOS build and test:** needs a Mac or a cloud CI such as Codemagic.
+- [ ] **iOS build and test:** simulator build works (2026-12-04). Still to do: walk through the questionnaire and the PDF save/open dialogs in the simulator, set the signing team in Xcode, run on a real iPhone/iPad, then archive for TestFlight (needs the Apple account).
 - [ ] **Store material:** texts, icon, feature graphic and the privacy page (`store/datenschutz.html`, for the website) are in `store/`. Google developer account created 2026-12-04. Still needed: screenshots, the privacy policy online; Apple account (99 USD/year) for iOS.
 
 ### Content
@@ -75,7 +75,7 @@ Get legal advice (RDG) before any feature that tells users what they are owed.
 
 ## Commands
 
-Flutter is in `C:\Users\frido\flutter`.
+Windows: Flutter is in `C:\Users\frido\flutter`. Mac: Flutter 3.50.1 from Homebrew (`brew install --cask flutter`), Xcode 26.5; CocoaPods is installed but not needed (plugins build through Swift Package Manager). No Android SDK or JDK on the Mac yet, so build the APK/AAB on Windows.
 
 ```sh
 # in packages/mietspiegel_engine
@@ -86,6 +86,8 @@ flutter test
 flutter run
 dart run tool/sync_assets.dart              # after editing data/mietspiegel_2025.json
 flutter build apk --release
+flutter build ios --simulator --debug        # Mac only; or `flutter run` with a simulator open
+flutter run -t test_driver/app.dart          # debug with UI driving for the Dart MCP server (`dart mcp-server`); not in release builds
 
 # in the project folder: sync data, build the APK and open its folder; add -Install for a USB phone.
 # Or double-click build_apk.cmd.
