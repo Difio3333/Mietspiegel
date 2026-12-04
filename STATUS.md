@@ -56,6 +56,7 @@ Tests and analyzers were last run on 2026-12-04 (Mac, Flutter 3.50.1): 59 engine
 ### Housekeeping
 
 - [ ] **Set up a remote backup.** The project has been in a local git repository since 2026-12-02, but has no remote. Keep it private unless the city's reply allows publishing the tables with the code.
+- [ ] **Xcode 27 before April 2027.** From April 2027, App Store Connect accepts only builds made with the iOS 27 SDK (Xcode 27 or later); App Store Connect warned about this on the first upload (built with Xcode 26.5 / iOS 26.5 SDK, 2026-12-04). Update Xcode (and Flutter if needed), then rebuild with `flutter build ipa` before the next upload after that date, e.g. for the Mietspiegel 2027.
 
 ## Open decisions
 
