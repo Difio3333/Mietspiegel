@@ -1,0 +1,55 @@
+Mietspiegel Check München: uploading a build to the App Store
+==============================================================
+
+Flutter builds the upload file but can't upload it. Use one of Apple's tools for that.
+
+BEFORE THE FIRST UPLOAD
+- The app must exist in App Store Connect:
+  My Apps > + > New App, bundle ID pt.lottiscry.mietcheck, primary language German.
+- Form answers and store texts: store/README.md and store/ios/de-DE/.
+
+1. RAISE THE BUILD NUMBER
+Every upload needs a new build number. In app/pubspec.yaml, raise the number after the +:
+    version: 0.1.0+1   ->   version: 0.1.0+2
+Or leave the file as it is and pass it when building: flutter build ipa --build-number=2
+
+2. BUILD
+In the app folder:
+    cd app
+    flutter build ipa
+
+This creates:
+    app/build/ios/ipa/Mietspiegel Check.ipa        (the upload file; the name has a space)
+    app/build/ios/archive/Runner.xcarchive          (the Xcode archive)
+
+3. UPLOAD (pick one)
+
+a) Transporter (easiest)
+   Install "Transporter" from the Mac App Store, sign in with the developer account,
+   drag "Mietspiegel Check.ipa" in and click Deliver.
+
+b) Xcode
+   open app/build/ios/archive/Runner.xcarchive
+   In the Organizer: Distribute App > App Store Connect > Upload.
+
+c) Command line, with an App Store Connect API key
+   (App Store Connect > Users and Access > Integrations). Put the downloaded
+   AuthKey_<KEY_ID>.p8 in ~/.appstoreconnect/private_keys/, then in app/:
+    xcrun altool --upload-app --type ios -f build/ios/ipa/*.ipa --apiKey <KEY_ID> --apiIssuer <ISSUER_ID>
+
+4. AFTER THE UPLOAD
+Apple processes the build for about 5 to 30 minutes. It then appears in App Store Connect
+under TestFlight: install it on your iPhone/iPad through the TestFlight app. Then select
+the build in the App Store version and submit it for review.
+
+SDK WARNING (Xcode 27)
+App Store Connect warns: "Starting April 2027, iOS and iPadOS apps must be built with the
+iOS 27 SDK or later." It's only a warning until then; builds made with Xcode 26.5 are still
+accepted. Before the first upload after April 2027 (e.g. the Mietspiegel 2027 update):
+update Xcode from the Mac App Store (and Flutter if needed), then run flutter build ipa again.
+
+GOOD TO KNOW
+- Signing: team NTBBH7Q8KM, automatic signing; Xcode handles certificates and profiles.
+- Export compliance is answered in the app (ITSAppUsesNonExemptEncryption = false), so
+  App Store Connect doesn't ask about encryption for each build.
+- Screenshots: store/ios/screenshots/ (iphone-6.9 is the required iPhone set, ipad-13 for iPad).

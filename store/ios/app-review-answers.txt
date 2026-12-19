@@ -1,0 +1,64 @@
+Mietspiegel Check München: answers for App Review
+==================================================
+(App Store Connect > App Review Information. Written in English for the reviewers.)
+
+
+2. PURPOSE AND TARGET AUDIENCE
+
+Mietspiegel Check München calculates the local reference rent ("ortsübliche Vergleichsmiete") for a flat in Munich, Germany, under the official 2025 rent index ("Mietspiegel für München 2025") published by the City of Munich.
+
+Target audience: tenants and landlords in Munich, for example someone checking whether a rent or a rent increase is in line with the rent index.
+
+Problem it solves: the rent index is a long brochure with tables, definitions and surcharges, and the official calculator is a website. The app guides users through 18 short questions in the same order as the official calculator, explains each question ("Was bedeutet das?"), hides answers that don't apply to the flat's construction year, and shows the result with a line-by-line breakdown. The calculation was checked against the official calculator on 32 sample flats; all results match to the cent.
+
+Value: free, no ads, no account, works offline, sends no data. Calculations can be saved as a PDF and reopened later to edit them.
+
+
+3. HOW TO USE THE APP
+
+No login, no account and no sample files are needed. Everything works offline.
+
+Example walkthrough (result: 12,47 €/m², 698,32 € per month):
+1. Tap "Berechnung starten".
+2. Wohnfläche: enter 56, tap "Weiter".
+3. Baujahr: choose "1930-1948", tap "Weiter".
+4. Wohnlage: choose "Gute Lage", tap "Weiter".
+5. Gebäudetyp: "Anderer Gebäudetyp". Haustyp: "Einfacher Altbau".
+6. Answer "Nein" or "Keine dieser Ausstattungen" to the following questions, except Fußboden: choose "Guter Boden". The question about justified deviations is optional: just tap "Weiter".
+7. Last question: choose "Nettomiete (ohne Betriebskosten)" and tap "Miete berechnen". The result page opens.
+
+Other features:
+- "Was bedeutet das?" on each question explains the terms.
+- Result page > "Alle Angaben anzeigen": all answers with their surcharges; tap one to change it.
+- Result page > "Als PDF speichern": saves the calculation as a PDF through the system file dialog (e.g. into the Files app).
+- Start page > "Gespeichertes PDF öffnen": reopens a PDF saved by the app, so the answers can be edited.
+- Result page > "Zurück zum Start": clears the answers and returns to the start page.
+- Links ("Offizielle Wohnlagenkarte öffnen", "Zum offiziellen Rechner", the brochure) open the City of Munich's websites in Safari.
+
+
+4. EXTERNAL SERVICES
+
+None. The app has no backend and makes no network connections. It uses no authentication, payment, analytics, advertising or AI services, and no data providers at runtime.
+
+The rent index data (tables and values of the Mietspiegel 2025) is bundled in the app. Links to the City of Munich's websites open in Safari, outside the app.
+
+The app is built with Flutter and uses the open-source packages pdf (creating PDFs), file_picker (system file dialog) and url_launcher (opening links in Safari). All of them run on the device.
+
+
+5. REGIONAL DIFFERENCES
+
+There are none. The app works the same in every region. Its content applies only to flats in Munich, Germany, so the interface is in German.
+
+
+6. PROTECTED THIRD-PARTY MATERIAL
+
+The rent index data and definitions belong to the City of Munich (Landeshauptstadt München). The City gave written permission by email on 3 December 2026 to use this content and publish the app. A copy of that email is attached.
+
+The app is not from the City of Munich and does not claim to be: the store description and the app say so. The app does not give legal advice. Results are marked as informational and not legally binding, and the app links to the City's official calculator.
+
+
+------------------------------------------------------------
+TO DO BEFORE SENDING (remove this part)
+- Point 1 is missing from the pasted list. It's often a request for a screen recording of the app on a physical device; check what Apple asks for there.
+- Attach the City's email (as PDF or screenshot) in App Review Information > Attachment. It isn't in the repository yet (STATUS.md: "File the city's reply in docs/").
+- Step 6 of the walkthrough is general. Check the exact answer texts on your device before sending.
